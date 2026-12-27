@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 
 const pages = [
 	{ path: '/', priority: '1.0' },
+	{ path: '/games/cozy-crops/', priority: '0.8' },
 	{ path: '/games/clam-collector/', priority: '0.8' },
 	{ path: '/games/food-run/', priority: '0.8' },
 	{ path: '/games/tag-time/', priority: '0.8' },
