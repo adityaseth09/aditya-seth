@@ -1,0 +1,121 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import GameNav from "../../components/GameNav.astro";
+import "../../styles/cozy-crops.css";
+---
+
+<BaseLayout
+  title="Cozy Crops! — Ira's Games"
+  description="Plant daisies, cotton candy, pizza, and Ira's rare red tulip! Water from the well, hatch 1-minute pet eggs, grow GIANT weather-mutated crops, and expand your cozy garden."
+>
+  <main id="cc-app" class="mx-auto max-w-6xl px-2 sm:px-4 pt-3 pb-12">
+    <GameNav current="cozy-crops" title="Cozy Crops!" />
+    <p class="text-center text-base font-bold text-[color:var(--crayon-purple)] mb-2">
+      📱 turn your phone sideways for a bigger game!
+    </p>
+
+    <div class="game-frame">
+      <canvas id="cc-canvas" aria-label="Cozy Crops garden canvas"></canvas>
+
+      <div class="cc-hud-top">
+        <div class="cc-hud-cluster">
+          <span id="cc-coins" class="cc-pill-badge cc-badge-gold">🪙 60</span>
+          <span id="cc-weather" class="cc-pill-badge">🌤️ Normal 4:00 → Rain</span>
+          <span id="cc-egg-pills" class="cc-egg-pills"></span>
+        </div>
+        <div class="cc-hud-cluster">
+          <span id="cc-water-p1" class="cc-pill-badge cc-badge-water">🚿 100%</span>
+          <span id="cc-water-p2" class="cc-pill-badge cc-badge-water" hidden>P2 🚿 100%</span>
+          <button id="cc-btn-shop" class="cc-hud-btn cc-btn-orange">🛒 Shop</button>
+          <button id="cc-btn-sell" class="cc-hud-btn cc-btn-green">💰 Sell</button>
+          <button id="cc-btn-stickers" class="cc-hud-btn cc-btn-pink">📖 <span id="cc-stickers-count">1/40</span></button>
+          <button id="cc-btn-postcard" class="cc-hud-btn cc-btn-blue" title="Save Garden Postcard">📸</button>
+          <button id="cc-btn-settings" class="cc-hud-btn" title="Settings & Save Code">⚙️</button>
+          <button id="cc-btn-mute" class="cc-hud-btn" title="Toggle Sound">🔊</button>
+        </div>
+      </div>
+
+      <div id="cc-reminder-board" class="cc-reminder-board" hidden></div>
+
+      <div id="cc-placing-banner" class="cc-placing-banner" hidden>
+        <span id="cc-placing-text"></span>
+        <button id="cc-cancel-place" class="cc-mini-x">Done</button>
+      </div>
+
+      <div id="cc-plant-popup" class="cc-plant-popup" hidden></div>
+      <div id="cc-toasts" class="cc-toasts" aria-live="polite"></div>
+      <div id="cc-hotbar" class="cc-hotbar"></div>
+
+      <div id="cc-start-overlay" class="cc-start-overlay">
+        <h2 class="cc-start-title">How many gardeners?</h2>
+        <div id="cc-char-picker" class="cc-char-picker"></div>
+        <div class="cc-start-buttons">
+          <button id="cc-start-1p" class="cc-btn cc-btn-green cc-btn-lg">1 player</button>
+          <button id="cc-start-2p" class="cc-btn cc-btn-blue cc-btn-lg">2 players!</button>
+          <button id="cc-start-shop" class="cc-btn cc-btn-orange cc-btn-lg">🛍️ Shop</button>
+        </div>
+      </div>
+
+      <div id="cc-modal-backdrop" class="cc-modal-backdrop" hidden>
+        <div id="cc-modal-content" class="cc-modal-card" role="dialog" aria-modal="true"></div>
+      </div>
+
+      <div id="cc-touch-controls" class="cc-touch-controls">
+        <div class="cc-touch-pad" data-touch-player="p1">
+          <div class="cc-dpad">
+            <button class="cc-dpad-btn cc-up" data-dir="up">▲</button>
+            <button class="cc-dpad-btn cc-left" data-dir="left">◀</button>
+            <button class="cc-dpad-btn cc-right" data-dir="right">▶</button>
+            <button class="cc-dpad-btn cc-down" data-dir="down">▼</button>
+          </div>
+          <button class="cc-touch-action" data-action="p1">Act</button>
+        </div>
+        <div class="cc-touch-pad cc-touch-p2" data-touch-player="p2">
+          <div class="cc-dpad">
+            <button class="cc-dpad-btn cc-up" data-dir="up">▲</button>
+            <button class="cc-dpad-btn cc-left" data-dir="left">◀</button>
+            <button class="cc-dpad-btn cc-right" data-dir="right">▶</button>
+            <button class="cc-dpad-btn cc-down" data-dir="down">▼</button>
+          </div>
+          <button class="cc-touch-action cc-act-p2" data-action="p2">Act</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="cc-rules" aria-label="How to play">
+      <div class="cc-rule-card">
+        <div class="cc-rule-icon">🌱</div>
+        <p><strong>Buy seeds &amp; 1-min eggs</strong> in the shop — watch pets hatch to help!</p>
+      </div>
+      <div class="cc-rule-card">
+        <div class="cc-rule-icon">💧</div>
+        <p><strong>Water plants</strong> (refill at the Well, Duck Pond, or during Rain!)</p>
+      </div>
+      <div class="cc-rule-card">
+        <div class="cc-rule-icon">🍕</div>
+        <p><strong>Grow small or GIANT!</strong> Weather adds Rainbow, Golden &amp; Frosted traits!</p>
+      </div>
+      <div class="cc-rule-card">
+        <div class="cc-rule-icon">💰</div>
+        <p><strong>Click Sell</strong> for Merchant Milo, lock ⭐ favorites &amp; save a Postcard!</p>
+      </div>
+      <div class="cc-rule-card">
+        <div class="cc-rule-icon">🗺️</div>
+        <p><strong>Expand your garden!</strong> Open <strong>🛒 Shop → Expand</strong> and spend coins for more space!</p>
+      </div>
+      <div class="cc-controls-strip">
+        <span><strong>P1:</strong> WASD + Space / E</span>
+        <span><strong>P2:</strong> Arrow Keys + Enter / .</span>
+        <span><strong>Mouse / Touch:</strong> Click plants to ⭐ lock, water, or pick — click any sign/decor to move or remove!</span>
+      </div>
+    </section>
+
+    <footer class="mt-8 text-center text-base opacity-80">
+      hand-designed by Ira (pronounced Era) · typed by Dad · <a href="/" class="underline decoration-[color:var(--crayon-blue)] decoration-wavy">ira.seth.ltd</a>
+    </footer>
+  </main>
+</BaseLayout>
+
+<script>
+  import "../../scripts/cozy-crops/main.js";
+</script>

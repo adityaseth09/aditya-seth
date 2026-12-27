@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Cozy Crops: Ira's garden with a red tulip, daisy, cotton candy, pizza, rabbit, wishing well, and rainbow hearts">
+  <rect width="640" height="400" fill="#dff4fa"/>
+  <circle cx="555" cy="70" r="38" fill="#ffe066" stroke="#41403c" stroke-width="4"/>
+  <g stroke="#f5b82e" stroke-width="5" stroke-linecap="round">
+    <line x1="555" y1="16" x2="555" y2="28"/>
+    <line x1="555" y1="112" x2="555" y2="124"/>
+    <line x1="500" y1="70" x2="512" y2="70"/>
+    <line x1="598" y1="70" x2="610" y2="70"/>
+  </g>
+  <path d="M0 240 Q160 205 320 230 T640 218 V400 H0 Z" fill="#bfe08e" stroke="#41403c" stroke-width="4"/>
+  <path d="M0 305 Q180 282 360 310 T640 296 V400 H0 Z" fill="#b4d883" stroke="#41403c" stroke-width="3" opacity="0.65"/>
+
+  <!-- Garden Well -->
+  <g transform="translate(320 202)">
+    <rect x="-32" y="-4" width="64" height="32" rx="8" fill="#b8bfc4" stroke="#41403c" stroke-width="3.5"/>
+    <ellipse cx="0" cy="-2" rx="22" ry="8" fill="#5bb8f5" stroke="#41403c" stroke-width="2.5"/>
+    <rect x="-26" y="-34" width="8" height="34" fill="#9c6838" stroke="#41403c" stroke-width="3"/>
+    <rect x="18" y="-34" width="8" height="34" fill="#9c6838" stroke="#41403c" stroke-width="3"/>
+    <polygon points="-38,-22 0,-52 38,-22" fill="#e0604c" stroke="#41403c" stroke-width="3.5"/>
+  </g>
+
+  <!-- Ira's Rare Red Tulip (die-cut sticker!) -->
+  <g transform="translate(128 292)">
+    <ellipse cx="0" cy="40" rx="44" ry="16" fill="#b9895d" stroke="#41403c" stroke-width="2.5"/>
+    <circle cx="0" cy="-6" r="46" fill="#fffdf8" stroke="#41403c" stroke-width="2.5"/>
+    <line x1="0" y1="36" x2="0" y2="-4" stroke="#459e4c" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="-16" cy="14" rx="18" ry="8" transform="rotate(-35 -16 14)" fill="#52b356" stroke="#41403c" stroke-width="3"/>
+    <ellipse cx="16" cy="16" rx="17" ry="7.5" transform="rotate(32 16 16)" fill="#52b356" stroke="#41403c" stroke-width="3"/>
+    <path d="M-24,-10 Q-25,-38 -10,-28 Q0,-48 10,-28 Q25,-38 24,-10 Q18,12 0,12 Q-18,12 -24,-10 Z" fill="#e03c45" stroke="#41403c" stroke-width="3.5"/>
+    <path d="M-11,-22 Q-14,-6 -4,3" fill="none" stroke="#ff9ca2" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Cotton Candy Plant -->
+  <g transform="translate(262 308)">
+    <circle cx="0" cy="-10" r="36" fill="#fffdf8" stroke="#41403c" stroke-width="2.2"/>
+    <polygon points="-7,10 7,10 3,36 -3,36" fill="#f1dfc8" stroke="#41403c" stroke-width="2.8"/>
+    <circle cx="-13" cy="-8" r="17" fill="#ff9ad5" stroke="#41403c" stroke-width="3"/>
+    <circle cx="13" cy="-8" r="16" fill="#ff9ad5" stroke="#41403c" stroke-width="3"/>
+    <circle cx="0" cy="-22" r="18" fill="#ff9ad5" stroke="#41403c" stroke-width="3"/>
+    <circle cx="8" cy="-11" r="11" fill="#9be7ff"/>
+  </g>
+
+  <!-- Silly Pizza Plant -->
+  <g transform="translate(396 310)">
+    <circle cx="0" cy="-4" r="35" fill="#fffdf8" stroke="#41403c" stroke-width="2.2"/>
+    <path d="M-26,-20 Q0,-34 26,-20 L0,30 Z" fill="#cf8c40" stroke="#41403c" stroke-width="3"/>
+    <path d="M-19,-14 Q0,-23 19,-14 L0,22 Z" fill="#ffcf48" stroke="#41403c" stroke-width="2.5"/>
+    <circle cx="-7" cy="-8" r="5.5" fill="#db3d35" stroke="#41403c" stroke-width="2"/>
+    <circle cx="7" cy="-7" r="5.5" fill="#db3d35" stroke="#41403c" stroke-width="2"/>
+    <circle cx="0" cy="6" r="5.5" fill="#db3d35" stroke="#41403c" stroke-width="2"/>
+  </g>
+
+  <!-- Happy Rabbit Helper -->
+  <g transform="translate(520 295)">
+    <circle cx="0" cy="0" r="34" fill="#fffdf8" stroke="#41403c" stroke-width="2.2"/>
+    <ellipse cx="-10" cy="-24" rx="7" ry="18" transform="rotate(-10 -10 -24)" fill="#fff" stroke="#41403c" stroke-width="3"/>
+    <ellipse cx="9" cy="-24" rx="7" ry="18" transform="rotate(10 9 -24)" fill="#fff" stroke="#41403c" stroke-width="3"/>
+    <ellipse cx="-10" cy="-24" rx="3.5" ry="11" transform="rotate(-10 -10 -24)" fill="#f9c2d1"/>
+    <ellipse cx="9" cy="-24" rx="3.5" ry="11" transform="rotate(10 9 -24)" fill="#f9c2d1"/>
+    <ellipse cx="0" cy="5" rx="22" ry="19" fill="#fff" stroke="#41403c" stroke-width="3"/>
+    <circle cx="-7" cy="1" r="3" fill="#41403c"/>
+    <circle cx="7" cy="1" r="3" fill="#41403c"/>
+    <circle cx="0" cy="7" r="3.5" fill="#f78fb3"/>
+  </g>
+
+  <!-- Rainbow sticker hearts arc -->
+  <g stroke="#41403c" stroke-width="2.2">
+    <path d="M180 120 c-10,-12 -20,2 0,16 c20,-14 10,-28 0,-16z" fill="#ff3b5c"/>
+    <path d="M214 104 c-10,-12 -20,2 0,16 c20,-14 10,-28 0,-16z" fill="#ff8c24"/>
+    <path d="M250 94 c-10,-12 -20,2 0,16 c20,-14 10,-28 0,-16z" fill="#ffe033"/>
+    <path d="M286 94 c-10,-12 -20,2 0,16 c20,-14 10,-28 0,-16z" fill="#3cd070"/>
+    <path d="M322 104 c-10,-12 -20,2 0,16 c20,-14 10,-28 0,-16z" fill="#3da9ff"/>
+    <path d="M356 120 c-10,-12 -20,2 0,16 c20,-14 10,-28 0,-16z" fill="#b45cff"/>
+  </g>
+
+  <text x="26" y="52" font-family="Chalkboard SE, Comic Sans MS, cursive" font-size="32" font-weight="700" fill="#5eaa61" stroke="#41403c" stroke-width="1.2">Cozy Crops!</text>
+</svg>

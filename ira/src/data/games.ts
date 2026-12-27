@@ -19,6 +19,22 @@ export interface GameInfo {
 
 export const GAMES: GameInfo[] = [
   {
+    id: "cozy-crops",
+    title: "Cozy Crops!",
+    href: "/games/cozy-crops/",
+    emoji: "🌷",
+    color: "var(--crayon-green)",
+    tagline:
+      "Plant daisies, cotton candy, pizza, and Ira's rare red tulip! Water from the well, hatch 1-minute pet eggs, grow GIANT weather-sparkly crops, sell to Merchant Milo, and expand your garden!",
+    badges: ["👫 1 or 2 players", "🌷 18 crops & hybrids", "🥚 8 helper pets", "🌦️ 5-min weather"],
+    sketch: {
+      src: "/cozy-crops-card.svg",
+      alt: "A cozy garden with Ira's red tulip, a daisy, cotton candy, pizza, a bunny, and rainbow hearts",
+      caption: "plant, water, hatch pets & grow GIANT crops!",
+    },
+    isNew: true,
+  },
+  {
     id: "clam-collector",
     title: "Clam Collector!",
     href: "/games/clam-collector/",
@@ -32,7 +48,6 @@ export const GAMES: GameInfo[] = [
       alt: "An octopus swimming past keys and coral toward a clam with a pearl",
       caption: "swim, grab the keys, open the clam!",
     },
-    isNew: true,
   },
   {
     id: "food-run",
