@@ -2126,6 +2126,20 @@ html.dt body {
 	.dt-select.device {
 		display: none;
 	}
+	[data-device='desktop'] .ck-grid {
+		grid-template-columns: minmax(0, 1fr);
+		padding-top: 16px;
+	}
+	.ck-grid > * {
+		min-width: 0;
+	}
+	[data-device='desktop'] .ck-steps {
+		display: none;
+	}
+	.ck-market {
+		white-space: nowrap;
+		flex-shrink: 0;
+	}
 	.ck-summary .ck-card {
 		position: static;
 	}

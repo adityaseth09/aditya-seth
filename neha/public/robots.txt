@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://neha.seth.ltd/sitemap.xml
