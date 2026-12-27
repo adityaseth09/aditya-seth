@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout title={`Page not found — ${site.profile.name}`} description="The requested page could not be found." noindex={true}>
+	<main id="main" class="section-shell flex min-h-screen flex-col items-center justify-center py-20 text-center">
+		<p class="font-mono text-sm uppercase tracking-[0.2em] text-accent">HTTP 404</p>
+		<h1 class="mt-3 font-display text-4xl font-bold tracking-tight text-text sm:text-5xl">
+			Page not found
+		</h1>
+		<p class="mt-4 max-w-md text-base text-muted">
+			The page you're looking for isn't on the board.
+		</p>
+		<a href="/" class="btn-primary mt-8">Back to home</a>
+	</main>
+</BaseLayout>

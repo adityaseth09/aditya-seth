@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page not found — Ira's Games" description="That page isn't in Ira's notebook." noindex={true}>
+  <main class="mx-auto flex min-h-dvh max-w-2xl flex-col items-center justify-center px-4 py-16 text-center">
+    <p class="text-6xl" aria-hidden="true">✏️📓</p>
+    <h1 class="mt-4 text-4xl sm:text-5xl font-bold text-[color:var(--crayon-purple)]" style="transform: rotate(-1deg);">
+      Oops! Page not found
+    </h1>
+    <p class="mt-3 text-xl text-[color:var(--ink)]/80">
+      We couldn't find that page in Ira's notebook.
+    </p>
+    <a href="/" class="crayon-btn mt-8 inline-block text-2xl px-7 py-3" style="background: var(--crayon-blue);">
+      Back to Ira's Games! &#9654;
+    </a>
+  </main>
+</BaseLayout>
