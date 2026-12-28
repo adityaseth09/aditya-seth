@@ -24,7 +24,9 @@ export function createInitialState() {
     version: SAVE_VERSION,
     mode: 1,
     currentWorldId: 'mars',
-    viewMode: 'base', // 'base' | 'rover' | 'alien-base' | 'observatory'
+    viewMode: 'base', // 'base' | 'rover' | 'alien-base' | 'observatory' | 'room'
+    currentRoomSlot: null,
+    currentRoomId: null,
     coins: 80,
     resources: {
       ice: 4,
@@ -206,11 +208,20 @@ export function sanitizeState(raw) {
 
   const p1 = raw.players?.p1 || {};
   const p2 = raw.players?.p2 || {};
+  const rawRoomSlot = Number.isInteger(raw.currentRoomSlot) && raw.currentRoomSlot >= 0 && raw.currentRoomSlot < 5
+    ? raw.currentRoomSlot
+    : null;
+  const rawRoomId = raw.currentRoomId && ROOM_MAP[raw.currentRoomId] ? raw.currentRoomId : null;
+  const validViewMode = ['base', 'rover', 'alien-base', 'observatory', 'room'].includes(raw.viewMode)
+    ? (raw.viewMode === 'room' && !rawRoomId ? 'base' : raw.viewMode)
+    : 'base';
   const next = {
     version: SAVE_VERSION,
     mode: raw.mode === 2 ? 2 : 1,
     currentWorldId: typeof raw.currentWorldId === 'string' ? raw.currentWorldId : 'mars',
-    viewMode: ['base', 'rover', 'alien-base', 'observatory'].includes(raw.viewMode) ? raw.viewMode : 'base',
+    viewMode: validViewMode,
+    currentRoomSlot: validViewMode === 'room' ? rawRoomSlot : null,
+    currentRoomId: validViewMode === 'room' ? rawRoomId : null,
     coins: Math.floor(clamp(raw.coins, 0, 99_999_999, 80)),
     resources: {
       ice: Math.floor(clamp(raw.resources?.ice, 0, 9999, 4)),

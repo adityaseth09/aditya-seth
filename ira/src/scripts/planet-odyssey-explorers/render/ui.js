@@ -1,5 +1,5 @@
 import { WORLDS, WEATHER_MODES, GRAVITY_MODES, SIZE_COMPARE_BODIES } from '../data/worlds.js';
-import { ROOM_TYPES } from '../data/rooms.js';
+import { ROOM_TYPES, ROOM_MAP } from '../data/rooms.js';
 import {
   WEIRD_BAKERY_ITEMS,
   GEAR_UPGRADES,
@@ -961,11 +961,44 @@ export function createModalController(ctx) {
     });
   }
 
+  function openDoorsModal() {
+    const state = ctx.getState();
+    const base = state.bases[state.currentWorldId] || { slots: [] };
+    const body = openShell('🚪 Pick a Door to Go Inside!');
+    const built = base.slots
+      .map((roomId, slotIndex) => (slotIndex < 5 && roomId && ROOM_MAP[roomId] ? { roomId, slotIndex, room: ROOM_MAP[roomId] } : null))
+      .filter(Boolean);
+    if (!built.length) {
+      body.innerHTML = '<p class="poe-modal-lead">Build a dome, satellite, or Stella &amp; Robo\'s Pod first to go inside!</p>';
+      return;
+    }
+    body.innerHTML = `
+      <p class="poe-modal-lead">Tap any door to walk right inside — no helmets needed! Sit, nap, play ball, aim the satellite &amp; more!</p>
+      <div class="poe-grid-cards">
+        ${built.map((b) => `
+          <button type="button" class="poe-world-card" data-door-slot="${b.slotIndex}">
+            <div class="poe-wc-icon">🚪 ${b.room.icon}</div>
+            <div class="poe-wc-name">${esc(b.room.name)}</div>
+            <div class="poe-wc-tag">${esc(b.room.description)}</div>
+            <span class="poe-badge-done">Enter Door →</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+    body.querySelectorAll('[data-door-slot]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ctx.enterRoom(Number(btn.dataset.doorSlot));
+        close();
+      });
+    });
+  }
+
   return {
     close,
     openGalaxyMap,
     openMakePlanet,
     openBuildModal,
+    openDoorsModal,
     openAlienShop,
     openIceCreamMaker,
     openSupernovaLab,

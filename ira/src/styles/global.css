@@ -100,13 +100,32 @@ body {
 /* washi-tape decoration on cards */
 .tape {
   position: absolute;
-  width: 90px;
-  height: 26px;
-  background: rgba(242, 193, 78, 0.75);
-  border-left: 2px dashed rgba(255, 255, 255, 0.8);
-  border-right: 2px dashed rgba(255, 255, 255, 0.8);
-  transform: rotate(-4deg);
-  top: -14px;
+  width: 78px;
+  height: 22px;
+  background: rgba(242, 193, 78, 0.78);
+  border-left: 2px dashed rgba(255, 255, 255, 0.85);
+  border-right: 2px dashed rgba(255, 255, 255, 0.85);
+  transform: rotate(-3.5deg);
+  top: -11px;
   left: 50%;
-  margin-left: -45px;
+  margin-left: -39px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tape-alt { transform: rotate(3deg); }
+
+/* gentle twinkling sparkles around the title */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.9) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.18) rotate(12deg); }
+}
+.sparkle {
+  display: inline-block;
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+.sparkle-delay { animation-delay: 1.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle { animation: none; }
 }

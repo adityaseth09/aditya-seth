@@ -1,5 +1,5 @@
 import { preloadAssetOverrides } from './data/assets.js';
-import { ROOM_MAP } from './data/rooms.js';
+import { ROOM_MAP, ROOM_INTERIORS, BASE_SLOTS } from './data/rooms.js';
 import { TOTAL_STICKERS } from './data/stickers.js';
 import { spaceAudio } from './audio.js';
 import {
@@ -39,6 +39,19 @@ const runtime = {
   hitboxes: [],
   particles: [],
   placingRoomId: null,
+  roomState: {
+    sitting: { p1: null, p2: null },
+    dishAngle: -0.35,
+    ball: { x: 0.47, y: 0.77, vx: 0, vy: 0 },
+    discoUntil: 0,
+    mistUntil: 0,
+    bubblesUntil: 0,
+    radarUntil: 0,
+    powerPulseUntil: 0,
+    lastZzzAt: 0,
+    lookingAtMap: null,
+    mapOpenTimer: null,
+  },
   rover: {
     x: 0.14,
     y: 0.56,
@@ -122,6 +135,232 @@ function updateHud() {
   renderHotbar(world);
 }
 
+function getNearestBuiltSlot(worldId, px) {
+  const base = ensureBaseForWorld(state, worldId);
+  let bestSlot = -1;
+  let bestDist = 0.22;
+  for (let i = 0; i < 5; i += 1) {
+    if (!base.slots[i]) continue;
+    const d = Math.abs(px - BASE_SLOTS[i].x);
+    if (d < bestDist) {
+      bestDist = d;
+      bestSlot = i;
+    }
+  }
+  if (bestSlot < 0) bestSlot = base.slots.findIndex((r, idx) => idx < 5 && Boolean(r));
+  return bestSlot;
+}
+
+function clearMapLook() {
+  if (runtime.roomState.mapOpenTimer) {
+    clearTimeout(runtime.roomState.mapOpenTimer);
+    runtime.roomState.mapOpenTimer = null;
+  }
+  runtime.roomState.lookingAtMap = null;
+}
+
+function enterRoom(slotIndex) {
+  spaceAudio.unlock();
+  const base = ensureBaseForWorld(state, state.currentWorldId);
+  const roomId = base.slots[slotIndex];
+  if (!roomId || !ROOM_INTERIORS[roomId]) return;
+  clearMapLook();
+  state.viewMode = 'room';
+  state.currentRoomSlot = slotIndex;
+  state.currentRoomId = roomId;
+  runtime.roomState.sitting.p1 = null;
+  runtime.roomState.sitting.p2 = null;
+  state.players.p1.x = 0.20;
+  state.players.p1.y = 0.76;
+  state.players.p1.facing = 1;
+  state.players.p1.targetX = null;
+  state.players.p1.targetY = null;
+  state.players.p2.x = 0.34;
+  state.players.p2.y = 0.76;
+  state.players.p2.facing = 1;
+  state.players.p2.targetX = null;
+  state.players.p2.targetY = null;
+  spaceAudio.playBuild();
+  bannerEl.hidden = true;
+  saveState(state);
+  updateHud();
+  const rm = ROOM_MAP[roomId];
+  toast(`🚪 Inside ${rm.icon} ${rm.name}! Tap stuff or use buttons below!`);
+}
+
+function exitRoom() {
+  spaceAudio.unlock();
+  clearMapLook();
+  const slot = state.currentRoomSlot;
+  state.viewMode = 'base';
+  state.currentRoomSlot = null;
+  state.currentRoomId = null;
+  runtime.roomState.sitting.p1 = null;
+  runtime.roomState.sitting.p2 = null;
+  if (Number.isInteger(slot) && BASE_SLOTS[slot]) {
+    state.players.p1.x = Math.max(0.10, Math.min(0.88, BASE_SLOTS[slot].x));
+    state.players.p1.y = 0.79;
+  }
+  spaceAudio.playClick();
+  saveState(state);
+  updateHud();
+}
+
+function goToAdjacentRoom(delta = 1) {
+  const base = ensureBaseForWorld(state, state.currentWorldId);
+  const built = base.slots.map((rid, idx) => (idx < 5 && rid ? idx : -1)).filter((i) => i >= 0);
+  if (built.length <= 1) return;
+  const cur = built.indexOf(state.currentRoomSlot);
+  const next = built[(cur + delta + built.length) % built.length];
+  enterRoom(next);
+}
+
+function handleRoomProp(propId, pid = 'p1') {
+  const roomId = state.currentRoomId;
+  const spec = ROOM_INTERIORS[roomId];
+  if (!spec) return;
+  const prop = spec.props.find((p) => p.id === propId);
+  if (!prop) return;
+  const rect = canvas.getBoundingClientRect();
+  const px = prop.x * (rect.width || 960);
+  const py = prop.y * (rect.height || 540) - 96;
+  const rs = runtime.roomState;
+  clearMapLook();
+
+  if (prop.kind === 'sit' || prop.kind === 'nap') {
+    if (rs.sitting[pid]?.propId === prop.id) {
+      rs.sitting[pid] = null;
+      spaceAudio.playClick();
+      burst(px, py, 'Stand up!', '#fff');
+      toast('🚶 Up and ready to explore!');
+    } else {
+      rs.sitting[pid] = {
+        x: prop.sitX ?? prop.x,
+        y: prop.sitY ?? prop.y,
+        propId: prop.id,
+        label: prop.label,
+        sleeping: prop.kind === 'nap',
+      };
+      state.players[pid].x = prop.sitX ?? prop.x;
+      state.players[pid].y = prop.sitY ?? prop.y;
+      state.players[pid].targetX = null;
+      state.players[pid].targetY = null;
+      spaceAudio.playCharacterTap(state.players[pid].characterId);
+      burst(px, py, prop.kind === 'nap' ? '💤 Zzz…' : '✨ Cozy!', '#ffe885');
+      toast(prop.kind === 'nap' ? `🛏️ Cozy space nap on ${prop.label}! Walk anytime to wake up!` : `🪑 Sitting cozy on ${prop.label}! Walk or tap again to stand up!`);
+    }
+    if (pid === 'p1') renderHotbar(getWorldById(state, state.currentWorldId));
+    return;
+  }
+
+  if (prop.kind === 'cocoa') {
+    spaceAudio.playCollect();
+    burst(px, py, '☕ Yum! ❤️', '#ffb8d9');
+    toast('☕ Sipping warm space cocoa with marshmallows!');
+  } else if (prop.kind === 'map') {
+    rs.sitting[pid] = null;
+    state.players[pid].x = 0.61;
+    state.players[pid].y = 0.72;
+    state.players[pid].targetX = null;
+    state.players[pid].targetY = null;
+    rs.lookingAtMap = pid;
+    spaceAudio.playSticker();
+    burst(px, py, '🗺️ Look at that!', '#9be8ff');
+    toast('🗺️ Looking at the holographic Galaxy Map…');
+    if (pid === 'p1') renderHotbar(getWorldById(state, state.currentWorldId));
+    rs.mapOpenTimer = setTimeout(() => {
+      rs.mapOpenTimer = null;
+      if (state.viewMode === 'room' && state.currentRoomId === 'hub-dome') {
+        modals.openGalaxyMap('solar');
+      }
+    }, 950);
+  } else if (prop.kind === 'ball') {
+    rs.ball.vx = (Math.random() > 0.5 ? 1 : -1) * (0.28 + Math.random() * 0.14);
+    rs.ball.vy = -0.58;
+    spaceAudio.playCharacterTap('stella');
+    burst(px, py, '🎾 BOING!', '#c8ff6b');
+    toast('🐾 Stella chases the bouncy space ball!');
+  } else if (prop.kind === 'snack') {
+    spaceAudio.playCollect();
+    burst(px, py, '🦴 Crunch! 0% Sugar!', '#ffd8a8');
+    toast('🦴 Stella gets a biscuit & Robo gets shiny zero-sugar bolts — NO sneeze!');
+  } else if (prop.kind === 'recharge') {
+    rs.sitting[pid] = { x: prop.sitX ?? prop.x, y: prop.sitY ?? prop.y, propId: prop.id, label: prop.label, sleeping: false };
+    state.coins += 2;
+    spaceAudio.playCharacterTap('robo');
+    burst(px, py, '⚡ 100% BEEP! +2🪙', '#7ef7ff');
+    toast('🤖 Robo recharge bay hums happy! (+2🪙)');
+    saveState(state);
+    updateHud();
+    if (pid === 'p1') renderHotbar(getWorldById(state, state.currentWorldId));
+  } else if (prop.kind === 'dish') {
+    rs.dishAngle += 0.65;
+    rs.powerPulseUntil = performance.now() + 2200;
+    state.coins += 3;
+    spaceAudio.playAlienBeep();
+    burst(px, py, '🛰️ *PING!* +3🪙', '#9be8ff');
+    toast('🛰️ Aimed the Solar Satellite dish! Signal locked! (+3🪙)', 'toast-alien');
+    saveState(state);
+    updateHud();
+  } else if (prop.kind === 'boost') {
+    rs.powerPulseUntil = performance.now() + 2600;
+    spaceAudio.playBuild();
+    burst(px, py, '⚡ MAX SUN!', '#ffe866');
+    toast('⚡ Solar Satellite supercharged your base power!');
+  } else if (prop.kind === 'harvest') {
+    const base = ensureBaseForWorld(state, state.currentWorldId);
+    if (base.lettuceProgress >= 1) {
+      harvestLettuce();
+      burst(px, py, '🥬 +1 +12🪙', '#9ef797');
+    } else {
+      base.lettuceProgress = Math.min(1, base.lettuceProgress + 0.34);
+      spaceAudio.playCollect();
+      burst(px, py, '🌱 Growing!', '#9ef797');
+      toast(base.lettuceProgress >= 1 ? '✨ Space Lettuce is READY to pick!' : '💧 Watered the Space Lettuce — growing faster!');
+    }
+  } else if (prop.kind === 'mist') {
+    const base = ensureBaseForWorld(state, state.currentWorldId);
+    base.lettuceProgress = Math.min(1, base.lettuceProgress + 0.28);
+    rs.mistUntil = performance.now() + 2800;
+    spaceAudio.playCollect();
+    burst(px, py, '💧 Sparkle Mist!', '#a8f0ff');
+    toast('💧 Mist shower! The pink-LED plants love it!');
+  } else if (prop.kind === 'telescope') {
+    spaceAudio.playSticker();
+    modals.openSupernovaLab();
+  } else if (prop.kind === 'radar') {
+    rs.radarUntil = performance.now() + 2800;
+    spaceAudio.playAlienBeep();
+    burst(px, py, '📡 BEEP-BOOP!', '#7ef29d');
+    toast(state.alienBefriended ? '👽 TRAPPIST-1e alien friends wave back!' : '🛸 Alien signal spotted! Go outside or track it!', 'toast-alien');
+  } else if (prop.kind === 'switch') {
+    rs.powerPulseUntil = performance.now() + 2000;
+    state.coins += 2;
+    spaceAudio.playBuild();
+    burst(px, py, '⚡ ZAP! +2🪙', '#ffe866');
+    toast('⚡ Super Switch flipped! Backup batteries humming! (+2🪙)');
+    saveState(state);
+    updateHud();
+  } else if (prop.kind === 'disco') {
+    rs.discoUntil = performance.now() + 4200;
+    spaceAudio.playSticker();
+    burst(px, py, '🪩 PARTY!', '#ff96dc');
+    toast('🪩 Rainbow Battery Disco Party!');
+  } else if (prop.kind === 'bubbles') {
+    rs.bubblesUntil = performance.now() + 3400;
+    state.coins += 2;
+    spaceAudio.playCollect();
+    burst(px, py, '🫧 Pop! +2🪙', '#b8f2ff');
+    toast('🫧 Mega Bubble Fountain! (+2🪙)');
+    saveState(state);
+    updateHud();
+  } else if (prop.kind === 'chime') {
+    spaceAudio.playSticker();
+    burst(px, py, '🎵 Ting-ling!', '#dff7ff');
+    toast('🧊 *Ding-ting-ling!* Musical space icicles!');
+  }
+}
+
 function renderHotbar(world) {
   if (!runtime.started) {
     hotbar.hidden = true;
@@ -139,18 +378,37 @@ function renderHotbar(world) {
   };
 
   if (state.viewMode === 'base') {
-    mk(world.baseKind === 'skypod' ? '🎈 Fly Probe Run!' : '🚙 Drive Rover Run!', 'hot-rover', () => startRoverRun());
-    mk('🔨 Build Dome', 'hot-primary', () => {
+    const nearSlot = getNearestBuiltSlot(world.id, state.players.p1.x);
+    if (nearSlot >= 0) {
+      const base = ensureBaseForWorld(state, world.id);
+      const rm = ROOM_MAP[base.slots[nearSlot]];
+      mk(`🚪 Enter ${rm.shortName}`, 'hot-warp', () => enterRoom(nearSlot));
+    }
+    mk('🚪 All Doors', 'hot-blue', () => modals.openDoorsModal());
+    mk(world.baseKind === 'skypod' ? '🎈 Fly Probe Run!' : '🚙 Rover Run!', 'hot-rover', () => startRoverRun());
+    mk('🔨 Build', 'hot-primary', () => {
       const base = ensureBaseForWorld(state, world.id);
       const empty = base.slots.findIndex((s, idx) => idx < 5 && !s);
       if (empty >= 0) modals.openBuildModal(empty);
       else toast('All 5 slots built! Warp to a new world or + Make Your Own Planet!');
     });
     if (state.alienUfoSpotted) {
-      mk('🛸 Track Alien Signal!', 'hot-alien', () => meetAlienAndWarp());
+      mk('🛸 Alien Signal!', 'hot-alien', () => meetAlienAndWarp());
     }
     if (state.alienBefriended) {
-      mk('👽 Visit TRAPPIST-1e Base!', 'hot-pink', () => warpToWorld('trappist-1e'));
+      mk('👽 TRAPPIST-1e', 'hot-pink', () => warpToWorld('trappist-1e'));
+    }
+  } else if (state.viewMode === 'room') {
+    mk('🚪 Exit', 'hot-primary', () => exitRoom());
+    const spec = ROOM_INTERIORS[state.currentRoomId] || ROOM_INTERIORS['hub-dome'];
+    for (const prop of spec.props) {
+      const isSittingHere = runtime.roomState.sitting.p1?.propId === prop.id;
+      mk(isSittingHere ? '🧍 Stand' : prop.btn, isSittingHere ? 'is-active' : 'hot-blue', () => handleRoomProp(prop.id, 'p1'));
+    }
+    const base = ensureBaseForWorld(state, world.id);
+    const builtCount = base.slots.filter((r, idx) => idx < 5 && r).length;
+    if (builtCount > 1) {
+      mk('🚪 Next →', 'hot-warp', () => goToAdjacentRoom(1));
     }
   } else if (state.viewMode === 'rover') {
     mk('🏠 Beam Back to Base', 'hot-primary', () => finishRoverRun('Returned safely with all your loot!'));
@@ -184,10 +442,13 @@ function renderHotbar(world) {
 function warpToWorld(worldId) {
   spaceAudio.unlock();
   spaceAudio.playWarp();
+  clearMapLook();
   const world = getWorldById(state, worldId);
   state.currentWorldId = world.id;
   if (world.viewType === 'alien-base') {
     state.viewMode = 'alien-base';
+    state.currentRoomSlot = null;
+    state.currentRoomId = null;
     state.alienBefriended = true;
     unlockSticker(state, 'alien:trappist-1e', onStickerUnlock);
     unlockSticker(state, 'alien:twin-sisters', onStickerUnlock);
@@ -195,10 +456,16 @@ function warpToWorld(worldId) {
     unlockSticker(state, 'alien:best-friends-badge', onStickerUnlock);
   } else if (world.viewType === 'observatory') {
     state.viewMode = 'observatory';
+    state.currentRoomSlot = null;
+    state.currentRoomId = null;
     if (world.id === 'black-hole-merger') spaceAudio.playLigoWhoop();
     if (world.id === 'wormhole') unlockSticker(state, 'space:secret-wormhole', onStickerUnlock);
   } else {
     state.viewMode = 'base';
+    state.currentRoomSlot = null;
+    state.currentRoomId = null;
+    runtime.roomState.sitting.p1 = null;
+    runtime.roomState.sitting.p2 = null;
     ensureBaseForWorld(state, world.id);
     if (world.baseKind === 'skypod') {
       unlockSticker(state, 'base:sky-pod-station', onStickerUnlock);
@@ -343,6 +610,7 @@ const modals = createModalController({
   onSticker: onStickerUnlock,
   warpToWorld,
   placeRoom,
+  enterRoom,
   toast,
   playSound: (kind) => {
     if (kind === 'collect') spaceAudio.playCollect();
@@ -508,10 +776,21 @@ function triggerNearAction(pid) {
     }
     if (best) modals.openAlienShop(best.id);
     else if (p.x > 0.86) warpToWorld('europa');
+  } else if (state.viewMode === 'room') {
+    if (p.x < 0.16) { exitRoom(); return; }
+    if (p.x > 0.84) { goToAdjacentRoom(1); return; }
+    const spec = ROOM_INTERIORS[state.currentRoomId];
+    if (!spec) return;
+    let best = null;
+    let bestDist = 0.18;
+    for (const pr of spec.props) {
+      const d = Math.hypot(p.x - pr.x, p.y - pr.y);
+      if (d < bestDist) { best = pr; bestDist = d; }
+    }
+    if (best) handleRoomProp(best.id, pid);
   } else if (state.viewMode === 'base') {
-    const base = ensureBaseForWorld(state, state.currentWorldId);
-    const ghIdx = base.slots.indexOf('led-greenhouse');
-    if (ghIdx >= 0 && base.lettuceProgress >= 1) harvestLettuce();
+    const nearSlot = getNearestBuiltSlot(state.currentWorldId, p.x);
+    if (nearSlot >= 0) enterRoom(nearSlot);
   }
 }
 
@@ -539,12 +818,10 @@ canvas.addEventListener('pointerdown', (e) => {
         return;
       }
       if (hb.kind === 'slot') { modals.openBuildModal(hb.slotIndex); return; }
-      if (hb.kind === 'room') {
-        if (hb.roomId === 'led-greenhouse') harvestLettuce();
-        else if (hb.roomId === 'telescope-deck') modals.openSupernovaLab();
-        else toast(`${ROOM_MAP[hb.roomId].icon} ${ROOM_MAP[hb.roomId].name}: ${ROOM_MAP[hb.roomId].science}`);
-        return;
-      }
+      if (hb.kind === 'room') { enterRoom(hb.slotIndex); return; }
+      if (hb.kind === 'room-exit') { exitRoom(); return; }
+      if (hb.kind === 'room-next') { enterRoom(hb.nextSlot); return; }
+      if (hb.kind === 'room-prop') { handleRoomProp(hb.propId, 'p1'); return; }
       if (hb.kind === 'rover') { startRoverRun(); return; }
       if (hb.kind === 'ufo') { meetAlienAndWarp(); return; }
       if (hb.kind === 'stall') { spaceAudio.playCharacterTap('alien'); modals.openAlienShop(hb.stallId); return; }
@@ -555,7 +832,12 @@ canvas.addEventListener('pointerdown', (e) => {
       }
     }
   }
-  // Gentle tap-to-walk on base & alien-base!
+  // Gentle tap-to-walk on base, alien-base, and inside rooms!
+  if (state.viewMode === 'room' && (runtime.roomState.sitting.p1 || runtime.roomState.lookingAtMap)) {
+    runtime.roomState.sitting.p1 = null;
+    clearMapLook();
+    renderHotbar(getWorldById(state, state.currentWorldId));
+  }
   state.players.p1.targetX = Math.max(0.08, Math.min(0.92, mx / rect.width));
   state.players.p1.targetY = Math.max(0.68, Math.min(0.88, my / rect.height));
 });
@@ -576,8 +858,9 @@ function frame(now) {
     curBase.lettuceProgress = Math.min(1, curBase.lettuceProgress + dt * 0.08);
   }
 
-  // Update player walking in base / alien-base
-  if (state.viewMode === 'base' || state.viewMode === 'alien-base') {
+  // Update player walking in base, alien-base, and cozy room interiors!
+  let prevNearSlot = state.viewMode === 'base' ? getNearestBuiltSlot(state.currentWorldId, state.players.p1.x) : -1;
+  if (state.viewMode === 'base' || state.viewMode === 'alien-base' || state.viewMode === 'room') {
     const movePlayer = (pid, left, right, up, down) => {
       const p = state.players[pid];
       let dx = 0;
@@ -596,6 +879,11 @@ function frame(now) {
         p.targetY = null;
       }
       if (dx !== 0 || dy !== 0) {
+        if (state.viewMode === 'room' && (runtime.roomState.sitting[pid] || runtime.roomState.lookingAtMap === pid)) {
+          runtime.roomState.sitting[pid] = null;
+          if (runtime.roomState.lookingAtMap === pid) clearMapLook();
+          if (pid === 'p1') renderHotbar(getWorldById(state, state.currentWorldId));
+        }
         p.x = Math.max(0.08, Math.min(0.92, p.x + dx * dt * 0.24));
         p.y = Math.max(0.68, Math.min(0.83, p.y + dy * dt * 0.16));
         if (dx !== 0) p.facing = dx > 0 ? 1 : -1;
@@ -618,6 +906,33 @@ function frame(now) {
         keys.has('arrowup') || touchDirs.p2.has('up'),
         keys.has('arrowdown') || touchDirs.p2.has('down')
       );
+    }
+    if (state.viewMode === 'base' && getNearestBuiltSlot(state.currentWorldId, state.players.p1.x) !== prevNearSlot) {
+      renderHotbar(getWorldById(state, state.currentWorldId));
+    }
+  }
+
+  // Bouncy ball physics inside Stella & Robo's Pod + cozy Zzz sparkles while napping!
+  if (state.viewMode === 'room') {
+    const rs = runtime.roomState;
+    if (state.currentRoomId === 'pet-bay') {
+      const b = rs.ball;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      b.vy += 1.35 * dt;
+      if (b.y >= 0.77) {
+        b.y = 0.77;
+        b.vy = Math.abs(b.vy) > 0.08 ? -b.vy * 0.62 : 0;
+        b.vx *= 0.85;
+      }
+      if (b.x < 0.16 || b.x > 0.84) {
+        b.x = Math.max(0.16, Math.min(0.84, b.x));
+        b.vx *= -0.78;
+      }
+    }
+    if ((rs.sitting.p1?.sleeping || rs.sitting.p2?.sleeping) && now - rs.lastZzzAt > 950) {
+      rs.lastZzzAt = now;
+      burst(w * 0.72, h * 0.67 - 48, 'Zzz…', '#fff5b5');
     }
   }
 

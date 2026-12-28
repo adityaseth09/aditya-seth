@@ -1,5 +1,5 @@
 import { getWorldById, ensureBaseForWorld } from '../state/store.js';
-import { BASE_SLOTS } from '../data/rooms.js';
+import { BASE_SLOTS, ROOM_MAP } from '../data/rooms.js';
 import {
   drawCharacter,
   drawClassicAlien,
@@ -8,6 +8,7 @@ import {
   drawDomeModule,
   drawPlanetOrb,
 } from './sprites.js';
+import { renderRoomInterior } from './interiors.js';
 
 const STAR_SEEDS = Array.from({ length: 90 }, (_, i) => ({
   x: (Math.sin(i * 12.9898) * 43758.5453) % 1,
@@ -135,6 +136,8 @@ export function renderGameCanvas(ctx, w, h, state, runtime, t) {
     renderAlienBase(ctx, w, h, state, runtime, t);
   } else if (state.viewMode === 'observatory') {
     renderObservatory(ctx, w, h, world, t);
+  } else if (state.viewMode === 'room') {
+    renderRoomInterior(ctx, w, h, state, world, runtime, t, drawStars, drawParticles);
   } else {
     renderBaseView(ctx, w, h, state, world, runtime, t);
   }
@@ -253,8 +256,18 @@ function renderBaseView(ctx, w, h, state, world, runtime, t) {
     }
   }
 
-  // Base Dome Modules & Clickable Empty Slots
+  // Base Dome Modules & Clickable Empty Slots (with glowing Door invite above the closest built room!)
   runtime.hitboxes = [];
+  let nearestRoomSlot = -1;
+  let nearestDist = 0.22;
+  for (let i = 0; i < 5; i += 1) {
+    if (!base.slots[i]) continue;
+    const d = Math.abs(state.players.p1.x - BASE_SLOTS[i].x);
+    if (d < nearestDist) {
+      nearestDist = d;
+      nearestRoomSlot = i;
+    }
+  }
   for (let i = 0; i < 5; i += 1) {
     const slot = BASE_SLOTS[i];
     const sx = slot.x * w;
@@ -265,6 +278,26 @@ function renderBaseView(ctx, w, h, state, world, runtime, t) {
         isSkyPod,
         lettuceReady: roomId === 'led-greenhouse' && base.lettuceProgress >= 1.0,
       });
+      // Friendly floating Door pill so kids know every room, satellite & pod is enterable!
+      if (i === nearestRoomSlot) {
+        const rm = ROOM_MAP[roomId];
+        const tagText = `🚪 Enter ${rm?.shortName || 'Room'}`;
+        ctx.save();
+        ctx.font = 'bold 11px "Comic Sans MS", sans-serif';
+        ctx.textAlign = 'center';
+        const tw = Math.max(76, Math.ceil(ctx.measureText(tagText).width) + 16);
+        const by = sy - 76 * scale + Math.sin(t * 4) * 2.5;
+        ctx.fillStyle = '#fff3b0';
+        ctx.strokeStyle = '#2f2d38';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(sx - tw / 2, by - 11, tw, 21, 10);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#2b235c';
+        ctx.fillText(tagText, sx, by + 3.5);
+        ctx.restore();
+      }
       runtime.hitboxes.push({ kind: 'room', slotIndex: i, roomId, x: sx, y: sy - 26 * scale, r: 44 * scale });
     } else {
       // Friendly glowing build pad!

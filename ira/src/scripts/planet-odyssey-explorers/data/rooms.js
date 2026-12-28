@@ -6,6 +6,7 @@ export const ROOM_TYPES = [
   {
     id: 'hub-dome',
     name: 'Center Hub Dome',
+    shortName: 'Hub',
     icon: '🏠',
     cost: { coins: 0, rock: 0, ice: 0, crystal: 0 },
     effect: { air: 20, power: 10, water: 10 },
@@ -17,6 +18,7 @@ export const ROOM_TYPES = [
   {
     id: 'led-greenhouse',
     name: 'LED Greenhouse',
+    shortName: 'Greenhouse',
     icon: '🥬',
     cost: { coins: 20, rock: 2, ice: 2, crystal: 0 },
     effect: { air: 32, power: -5, water: -4 },
@@ -26,8 +28,9 @@ export const ROOM_TYPES = [
   },
   {
     id: 'solar-panel',
-    name: 'Solar Panel Array',
-    icon: '☀️',
+    name: 'Solar Satellite Station',
+    shortName: 'Satellite',
+    icon: '🛰️',
     cost: { coins: 15, rock: 2, ice: 0, crystal: 0 },
     effect: { air: 0, power: 36, water: 0 },
     stickerId: 'base:solar-panel',
@@ -37,6 +40,7 @@ export const ROOM_TYPES = [
   {
     id: 'battery-tower',
     name: 'Battery Tower',
+    shortName: 'Battery',
     icon: '🔋',
     cost: { coins: 22, rock: 2, ice: 0, crystal: 1 },
     effect: { air: 0, power: 28, water: 0 },
@@ -47,6 +51,7 @@ export const ROOM_TYPES = [
   {
     id: 'ice-melter',
     name: 'Ice Melter Tank',
+    shortName: 'Ice Tank',
     icon: '💧',
     cost: { coins: 18, rock: 2, ice: 1, crystal: 0 },
     effect: { air: 5, power: -4, water: 36 },
@@ -57,6 +62,7 @@ export const ROOM_TYPES = [
   {
     id: 'telescope-deck',
     name: 'Telescope Lab',
+    shortName: 'Star Lab',
     icon: '🔬',
     cost: { coins: 30, rock: 3, ice: 0, crystal: 2 },
     effect: { air: 8, power: -4, water: 0 },
@@ -67,6 +73,7 @@ export const ROOM_TYPES = [
   {
     id: 'pet-bay',
     name: "Stella & Robo's Pod",
+    shortName: 'Stella & Robo',
     icon: '🐾',
     cost: { coins: 25, rock: 2, ice: 1, crystal: 1 },
     effect: { air: 12, power: 10, water: 5 },
@@ -87,3 +94,107 @@ export const BASE_SLOTS = [
   { id: 4, x: 0.82, y: 0.67, label: 'Slot 5' },
   { id: 5, x: 0.92, y: 0.76, label: 'Pad' },
 ];
+
+/** Cozy interactive interiors for every built base room, satellite, and pod! */
+export const ROOM_INTERIORS = {
+  'hub-dome': {
+    title: 'Center Hub Dome',
+    subtitle: 'No helmets needed inside! Cozy crew hangout!',
+    wallTop: '#29335c',
+    wallBottom: '#4b5b8c',
+    floorColor: '#d9d2c5',
+    floorEdge: '#f2ece1',
+    domeTint: 'rgba(255, 240, 190, 0.12)',
+    props: [
+      { id: 'sofa', kind: 'sit', icon: '🛋️', label: 'Cozy Sofa', btn: '🪑 Sit', x: 0.28, y: 0.71, sitX: 0.28, sitY: 0.70, r: 58 },
+      { id: 'cocoa', kind: 'cocoa', icon: '☕', label: 'Hot Cocoa', btn: '☕ Cocoa', x: 0.45, y: 0.72, r: 44 },
+      { id: 'map', kind: 'map', icon: '🗺️', label: 'Galaxy Map', btn: '🗺️ Map', x: 0.61, y: 0.65, r: 54 },
+      { id: 'bunk', kind: 'nap', icon: '🛏️', label: 'Space Bunk', btn: '🛏️ Nap', x: 0.78, y: 0.71, sitX: 0.75, sitY: 0.68, r: 62 },
+    ],
+  },
+  'pet-bay': {
+    title: "Stella & Robo's Pod",
+    subtitle: 'Dog bed, bounce ball & Robo recharge bay (zero sugar!)',
+    wallTop: '#27426b',
+    wallBottom: '#4e78a8',
+    floorColor: '#e8dec8',
+    floorEdge: '#fff5df',
+    domeTint: 'rgba(130, 224, 255, 0.14)',
+    props: [
+      { id: 'dog-bed', kind: 'sit', icon: '🐾', label: "Stella's Bed", btn: '🐾 Dog Bed', x: 0.28, y: 0.73, sitX: 0.28, sitY: 0.715, r: 58 },
+      { id: 'ball', kind: 'ball', icon: '🎾', label: 'Bounce Ball', btn: '🎾 Ball', x: 0.47, y: 0.77, r: 42 },
+      { id: 'snack', kind: 'snack', icon: '🦴', label: 'Zero-Sugar Treats', btn: '🦴 Snack', x: 0.61, y: 0.73, r: 44 },
+      { id: 'robo-dock', kind: 'recharge', icon: '🔋', label: "Robo's Bay", btn: '🔋 Recharge', x: 0.77, y: 0.69, sitX: 0.77, sitY: 0.71, r: 60 },
+    ],
+  },
+  'solar-panel': {
+    title: 'Solar Satellite Station',
+    subtitle: 'Aim the orbiting satellite dish & power up your base!',
+    wallTop: '#1c2d52',
+    wallBottom: '#355c99',
+    floorColor: '#cdd8e6',
+    floorEdge: '#edf4fc',
+    domeTint: 'rgba(140, 215, 255, 0.14)',
+    props: [
+      { id: 'pilot-chair', kind: 'sit', icon: '🪑', label: 'Control Chair', btn: '🪑 Sit', x: 0.30, y: 0.72, sitX: 0.30, sitY: 0.69, r: 56 },
+      { id: 'dish-lever', kind: 'dish', icon: '🛰️', label: 'Aim Satellite', btn: '🛰️ Aim Dish', x: 0.54, y: 0.69, r: 56 },
+      { id: 'sun-boost', kind: 'boost', icon: '⚡', label: 'Power Boost', btn: '⚡ Boost', x: 0.76, y: 0.69, r: 56 },
+    ],
+  },
+  'led-greenhouse': {
+    title: 'LED Greenhouse',
+    subtitle: 'Pink LEDs turn CO₂ into fresh air & yummy Space Lettuce!',
+    wallTop: '#3e1e4f',
+    wallBottom: '#6f3278',
+    floorColor: '#9fb89a',
+    floorEdge: '#c7dec2',
+    domeTint: 'rgba(255, 118, 212, 0.18)',
+    props: [
+      { id: 'bench', kind: 'sit', icon: '🪑', label: 'Garden Bench', btn: '🪑 Sit', x: 0.27, y: 0.72, sitX: 0.27, sitY: 0.69, r: 54 },
+      { id: 'planter', kind: 'harvest', icon: '🥬', label: 'Space Lettuce', btn: '🥬 Lettuce', x: 0.52, y: 0.72, r: 66 },
+      { id: 'mister', kind: 'mist', icon: '💧', label: 'Mist Sprayer', btn: '💧 Mist', x: 0.76, y: 0.70, r: 54 },
+    ],
+  },
+  'telescope-deck': {
+    title: 'Telescope Lab',
+    subtitle: 'Peek at stars, nebulas & listen for friendly alien ships!',
+    wallTop: '#16133a',
+    wallBottom: '#2d2666',
+    floorColor: '#c7cadb',
+    floorEdge: '#e6e8f2',
+    domeTint: 'rgba(165, 145, 255, 0.14)',
+    props: [
+      { id: 'lab-stool', kind: 'sit', icon: '🪑', label: 'Lab Desk', btn: '🪑 Sit', x: 0.28, y: 0.72, sitX: 0.28, sitY: 0.69, r: 56 },
+      { id: 'telescope', kind: 'telescope', icon: '🔭', label: 'Giant Telescope', btn: '🔭 Star Lab', x: 0.52, y: 0.65, r: 64 },
+      { id: 'radar', kind: 'radar', icon: '📡', label: 'Alien Radar', btn: '📡 Ping UFO', x: 0.76, y: 0.68, r: 56 },
+    ],
+  },
+  'battery-tower': {
+    title: 'Battery Tower',
+    subtitle: 'Cozy backup energy room — try the disco light show!',
+    wallTop: '#332d22',
+    wallBottom: '#5e5030',
+    floorColor: '#d9d5c7',
+    floorEdge: '#f2eee0',
+    domeTint: 'rgba(255, 224, 92, 0.14)',
+    props: [
+      { id: 'egg-chair', kind: 'sit', icon: '🪑', label: 'Charge Chair', btn: '🪑 Sit', x: 0.28, y: 0.72, sitX: 0.28, sitY: 0.70, r: 56 },
+      { id: 'switch', kind: 'switch', icon: '⚡', label: 'Super Switch', btn: '⚡ Switch', x: 0.52, y: 0.68, r: 56 },
+      { id: 'disco', kind: 'disco', icon: '🪩', label: 'Light Show', btn: '🪩 Disco!', x: 0.76, y: 0.68, r: 56 },
+    ],
+  },
+  'ice-melter': {
+    title: 'Ice Melter Tank',
+    subtitle: 'Sparkling melted water, rising bubbles & musical icicles!',
+    wallTop: '#163c54',
+    wallBottom: '#2d7294',
+    floorColor: '#c9e6f0',
+    floorEdge: '#e6f7fc',
+    domeTint: 'rgba(110, 224, 255, 0.16)',
+    props: [
+      { id: 'spa-bench', kind: 'sit', icon: '🪑', label: 'Bubble Bench', btn: '🪑 Sit', x: 0.28, y: 0.72, sitX: 0.28, sitY: 0.69, r: 56 },
+      { id: 'valve', kind: 'bubbles', icon: '🫧', label: 'Bubble Valve', btn: '🫧 Bubbles', x: 0.52, y: 0.69, r: 58 },
+      { id: 'chimes', kind: 'chime', icon: '🧊', label: 'Icicle Chimes', btn: '🧊 Chimes', x: 0.76, y: 0.66, r: 56 },
+    ],
+  },
+};
