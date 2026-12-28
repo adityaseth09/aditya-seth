@@ -1,20 +1,36 @@
 ---
 import "../styles/global.css";
+import { HOME_DESCRIPTION, SITE_NAME } from "../data/games";
 
 interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  ogType?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title,
-  description = "Games designed and drawn by Ira, age 8. Built with love (and a little bit of code).",
+  description = HOME_DESCRIPTION,
   noindex = false,
+  image = "/og-image.png",
+  imageAlt = title,
+  imageWidth = 1200,
+  imageHeight = 630,
+  ogType = "website",
+  jsonLd,
 } = Astro.props;
 
 const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
-const ogImage = Astro.site ? new URL("/og-image.png", Astro.site) : "/og-image.png";
+const ogImage = Astro.site ? new URL(image, Astro.site) : image;
+const robotsContent = noindex
+  ? "noindex, follow"
+  : "index, follow, max-image-preview:large, max-snippet:-1";
 ---
 
 <!doctype html>
@@ -23,23 +39,34 @@ const ogImage = Astro.site ? new URL("/og-image.png", Astro.site) : "/og-image.p
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="author" content="Ira" />
+    <meta name="theme-color" content="#fdf9ef" />
+    <meta name="robots" content={robotsContent} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="sitemap" href="/sitemap.xml" />
     {!noindex && canonicalURL && <link rel="canonical" href={canonicalURL} />}
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     {!noindex && canonicalURL && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={title} />
+    <meta property="og:image:width" content={String(imageWidth)} />
+    <meta property="og:image:height" content={String(imageHeight)} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <title>{title}</title>
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <slot name="head" />
   </head>
   <body>
     <slot />

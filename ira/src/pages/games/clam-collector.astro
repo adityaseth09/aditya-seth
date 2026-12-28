@@ -2,11 +2,20 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GameNav from "../../components/GameNav.astro";
 import { levels } from "../../data/clam-collector-levels.json";
+import { SITE_URL, buildGamePageJsonLd, getGameById } from "../../data/games";
 
 const totalLevels = levels.length;
+const game = getGameById("clam-collector");
+const jsonLd = buildGamePageJsonLd(game, Astro.site ?? SITE_URL);
 ---
 
-<BaseLayout title="Clam Collector! — Ira's Games" description="Swim as an octopus, collect every key, dodge fish and sticky coral, and open the clam to find the pearl! A game on Ira's arcade.">
+<BaseLayout
+  title={game.seoTitle}
+  description={game.seoDescription}
+  image={game.ogImage}
+  imageAlt={game.ogImageAlt}
+  jsonLd={jsonLd}
+>
   <main class="mx-auto max-w-5xl px-2 sm:px-4 pt-3 pb-10">
     <GameNav current="clam-collector" title="Clam Collector!" />
     <p class="rotate-hint text-center text-base font-bold text-[color:var(--crayon-purple)] mb-2">📱 turn your phone sideways for a bigger game!</p>
@@ -111,6 +120,17 @@ const totalLevels = levels.length;
       2 players: P1 = <strong>W A S D</strong> &middot; P2 = arrow keys &middot; BOTH swimmers reach the pearl!
     </p>
     <p class="mt-1 text-center text-base opacity-70">watch out for 🐟 fish, 🪼 jellies, 🐍 eels and sticky coral!</p>
+
+    <section class="sketchy bg-white/75 p-4 mt-6 text-base sm:text-lg leading-relaxed" aria-labelledby="aboutGame">
+      <h2 id="aboutGame" class="text-2xl font-bold text-[color:var(--crayon-blue)] mb-1">About Clam Collector!</h2>
+      <p>
+        Clam Collector is a free underwater octopus game for kids, playable in 1-player or 2-player co-op mode with no ads or account needed. Swim through {totalLevels} levels across 3 seas — Shallow Bay, Coral Reef, and Pearl Cave — dodge fish, jellyfish, eels, and sticky coral, pick up every key, and open the clam to reach the pearl. Choose from 5 octopus characters and spend the coins you collect in Ira&rsquo;s shared shop!
+      </p>
+    </section>
+
+    <footer class="mt-8 text-center text-base opacity-80">
+      hand-drawn by Ira &middot; typed by Dad &middot; <a href="/" class="underline decoration-[color:var(--crayon-blue)] decoration-wavy">ira.seth.ltd</a>
+    </footer>
   </main>
 </BaseLayout>
 

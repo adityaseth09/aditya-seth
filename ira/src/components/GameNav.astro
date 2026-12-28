@@ -15,21 +15,21 @@ const others = GAMES.filter((g) => g.id !== current);
 const letters = [...title];
 ---
 
-<nav class="game-nav flex items-center justify-between gap-2 mb-3 flex-wrap" aria-label="Ira's games">
+<header class="game-nav flex items-center justify-between gap-2 mb-3 flex-wrap">
   <a href="/" class="crayon-btn nav-btn" style="background: var(--crayon-blue);" aria-label="Home: all of Ira's games">
     🏠 <span>All Games</span>
   </a>
   <h1 class="bubble-letters text-3xl sm:text-4xl order-first w-full text-center sm:order-none sm:w-auto" aria-label={title}>
     {letters.map((ch) => <span>{ch === " " ? "\u00A0" : ch}</span>)}
   </h1>
-  <div class="flex gap-2">
+  <nav class="flex gap-2 flex-wrap justify-center" aria-label="Other games by Ira">
     {others.map((g) => (
       <a href={g.href} class="crayon-btn nav-btn" style={`background: ${g.color};`} aria-label={`Switch game: play ${g.title}`}>
         {g.emoji} <span>{g.title}</span>
       </a>
     ))}
-  </div>
-</nav>
+  </nav>
+</header>
 
 <style>
   .nav-btn {

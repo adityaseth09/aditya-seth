@@ -2,11 +2,20 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GameNav from "../../components/GameNav.astro";
 import { levels } from "../../data/food-run-levels.json";
+import { SITE_URL, buildGamePageJsonLd, getGameById } from "../../data/games";
 
 const totalLevels = levels.length;
+const game = getGameById("food-run");
+const jsonLd = buildGamePageJsonLd(game, Astro.site ?? SITE_URL);
 ---
 
-<BaseLayout title="Food Run! — Ira's Games" description="Pick a player, eat lots of food and find the best food in the world! Grab the Energy Bar, and choose: do you want sugar? A game designed by Ira, age 8.">
+<BaseLayout
+  title={game.seoTitle}
+  description={game.seoDescription}
+  image={game.ogImage}
+  imageAlt={game.ogImageAlt}
+  jsonLd={jsonLd}
+>
   <main class="mx-auto max-w-5xl px-2 sm:px-4 pt-3 pb-10">
     <GameNav current="food-run" title="Food Run!" />
     <p class="rotate-hint text-center text-base font-bold text-[color:var(--crayon-purple)] mb-2">📱 turn your phone sideways for a bigger game!</p>
@@ -144,6 +153,17 @@ const totalLevels = levels.length;
       2 players: P1 = <strong>W A D</strong> + <strong>space</strong> &middot; P2 = <strong>&uarr; &larr; &rarr;</strong> &middot; BOTH players reach the best food to win!
     </p>
     <p class="mt-1 text-center text-base opacity-70">watch out for 🤢 moldy food, 🌶️ hot chilis, 👾 hungry monsters and sticky syrup!</p>
+
+    <section class="sketchy bg-white/75 p-4 mt-6 text-base sm:text-lg leading-relaxed" aria-labelledby="aboutGame">
+      <h2 id="aboutGame" class="text-2xl font-bold text-[color:var(--crayon-orange)] mb-1">About Food Run!</h2>
+      <p>
+        Food Run is a free browser platformer game designed on paper by Ira (age 8) — no ads, no login, and fun for 1 or 2 players on a computer or tablet. Race through {totalLevels} levels across 4 food worlds: Picnic Park, Pizza Palace, Candy Kingdom, and Ice Cream Island, all the way to The Grand Rainbow Feast. Pick Mia, Ziggy, Stella the dog, Robo, or Ira, grab Energy Bars for a speed boost, and decide whether to take the sugar sack (just watch out — Robo is allergic to sugar!).
+      </p>
+    </section>
+
+    <footer class="mt-8 text-center text-base opacity-80">
+      hand-drawn by Ira &middot; typed by Dad &middot; <a href="/" class="underline decoration-[color:var(--crayon-blue)] decoration-wavy">ira.seth.ltd</a>
+    </footer>
   </main>
 </BaseLayout>
 

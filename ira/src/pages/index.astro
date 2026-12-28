@@ -1,11 +1,58 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { GAMES } from "../data/games";
+import {
+  GAMES,
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  SITE_NAME,
+  SITE_URL,
+  buildVideoGameNode,
+} from "../data/games";
 import { levels as tagLevels } from "../data/levels.json";
 import { levels as foodLevels } from "../data/food-run-levels.json";
 import { levels as clamLevels } from "../data/clam-collector-levels.json";
 
-const title = "Ira's Games";
+const siteBase = Astro.site ?? new URL(SITE_URL);
+const homeUrl = new URL("/", siteBase).href;
+
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${homeUrl}#website`,
+      url: homeUrl,
+      name: SITE_NAME,
+      alternateName: ["ira.seth.ltd", "Games by Ira"],
+      description: HOME_DESCRIPTION,
+      inLanguage: "en",
+      isFamilyFriendly: true,
+      publisher: {
+        "@type": "Person",
+        name: "Ira",
+      },
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": `${homeUrl}#webpage`,
+      url: homeUrl,
+      name: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+      isPartOf: { "@id": `${homeUrl}#website` },
+      inLanguage: "en",
+      isFamilyFriendly: true,
+      primaryImageOfPage: new URL("/og-image.png", siteBase).href,
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: GAMES.map((game, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: buildVideoGameNode(game, siteBase),
+        })),
+      },
+    },
+  ],
+};
 
 // "Ira's Games" as bubble letters, colored one by one
 const letters = [..."Ira's Games!"];
@@ -93,13 +140,19 @@ const crew = [
 ];
 
 const sketches = [
-  { src: "/ira-sketch-food-run.jpg", alt: "Ira's hand-drawn design for Food Run", caption: "Food Run — the energy bar and the sugar box!" },
-  { src: "/ira-sketch-obstacle-course.jpg", alt: "Ira's hand-drawn sketch of the obstacle course with lava, keys, coins, a lever and doors", caption: "Tag Time — lava, keys, doors!" },
-  { src: "/ira-sketch-tag-time.jpg", alt: "Ira's hand-drawn sketch of the Tag Time! title screen", caption: "Tag Time — tap here to start!" },
+  { src: "/ira-sketch-food-run.jpg", alt: "Ira's hand-drawn design for Food Run", width: 1024, height: 768, caption: "Food Run — the energy bar and the sugar box!" },
+  { src: "/ira-sketch-obstacle-course.jpg", alt: "Ira's hand-drawn sketch of the obstacle course with lava, keys, coins, a lever and doors", width: 1024, height: 768, caption: "Tag Time — lava, keys, doors!" },
+  { src: "/ira-sketch-tag-time.jpg", alt: "Ira's hand-drawn sketch of the Tag Time! title screen", width: 1024, height: 768, caption: "Tag Time — tap here to start!" },
 ];
 ---
 
-<BaseLayout title={title}>
+<BaseLayout
+  title={HOME_TITLE}
+  description={HOME_DESCRIPTION}
+  image="/og-image.png"
+  imageAlt="Ira's Games — Cozy Crops, Clam Collector, Food Run, and Tag Time"
+  jsonLd={homeJsonLd}
+>
   <main class="mx-auto max-w-5xl px-4 pt-8 pb-16">
     <!-- Header -->
     <header class="text-center mb-8">
@@ -108,6 +161,9 @@ const sketches = [
       </h1>
       <p class="mt-3 text-xl sm:text-2xl font-bold text-[color:var(--crayon-blue)]" style="transform: rotate(-1deg);">
         games I designed myself &mdash; made by Ira, age 8 &#9999;&#65039;
+      </p>
+      <p class="mt-2 text-base sm:text-lg font-bold text-[color:var(--ink)]/75">
+        free browser games for kids &middot; 1 or 2 players &middot; no ads &middot; no login
       </p>
       <p
         id="coinBadge"
@@ -167,7 +223,15 @@ const sketches = [
 
             <figure class="mt-5">
               <a href={g.href} aria-label={`play ${g.title}`}>
-                <img src={g.sketch.src} alt={g.sketch.alt} loading="lazy" class="sketchy-alt w-full bg-white p-1" />
+                <img
+                  src={g.sketch.src}
+                  alt={g.sketch.alt}
+                  width={g.sketch.width}
+                  height={g.sketch.height}
+                  loading={gi < 2 ? "eager" : "lazy"}
+                  fetchpriority={gi === 0 ? "high" : undefined}
+                  class="sketchy-alt w-full h-auto bg-white p-1"
+                />
               </a>
               <figcaption class="mt-2 text-base text-[color:var(--ink)]/70">{g.sketch.caption ?? "the original design, drawn by Ira"}</figcaption>
             </figure>
@@ -207,7 +271,14 @@ const sketches = [
       <div class="mt-4 grid gap-6 sm:grid-cols-3">
         {sketches.map((s, i) => (
           <figure>
-            <img src={s.src} alt={s.alt} loading="lazy" class={`${i % 2 ? "sketchy-alt" : "sketchy"} w-full bg-white p-1`} />
+            <img
+              src={s.src}
+              alt={s.alt}
+              width={s.width}
+              height={s.height}
+              loading="lazy"
+              class={`${i % 2 ? "sketchy-alt" : "sketchy"} w-full h-auto bg-white p-1`}
+            />
             <figcaption>{s.caption}</figcaption>
           </figure>
         ))}

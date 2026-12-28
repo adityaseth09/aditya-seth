@@ -2,11 +2,18 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GameNav from "../../components/GameNav.astro";
 import "../../styles/cozy-crops.css";
+import { SITE_URL, buildGamePageJsonLd, getGameById } from "../../data/games";
+
+const game = getGameById("cozy-crops");
+const jsonLd = buildGamePageJsonLd(game, Astro.site ?? SITE_URL);
 ---
 
 <BaseLayout
-  title="Cozy Crops! — Ira's Games"
-  description="Plant daisies, cotton candy, pizza, and Ira's rare red tulip! Water from the well, hatch 1-minute pet eggs, grow GIANT weather-mutated crops, and expand your cozy garden."
+  title={game.seoTitle}
+  description={game.seoDescription}
+  image={game.ogImage}
+  imageAlt={game.ogImageAlt}
+  jsonLd={jsonLd}
 >
   <main id="cc-app" class="mx-auto max-w-6xl px-2 sm:px-4 pt-3 pb-12">
     <GameNav current="cozy-crops" title="Cozy Crops!" />
@@ -108,6 +115,13 @@ import "../../styles/cozy-crops.css";
         <span><strong>P2:</strong> Arrow Keys + Enter / .</span>
         <span><strong>Mouse / Touch:</strong> Click plants to ⭐ lock, water, or pick — click any sign/decor to move or remove!</span>
       </div>
+    </section>
+
+    <section class="sketchy bg-white/75 p-4 mt-6 text-base sm:text-lg leading-relaxed" aria-labelledby="aboutGame">
+      <h2 id="aboutGame" class="text-2xl font-bold text-[color:var(--crayon-green)] mb-1">About Cozy Crops!</h2>
+      <p>
+        Cozy Crops is a free, kid-friendly gardening game designed by Ira (age 8) that runs right in your browser with no ads and no sign-up. Play solo or share the keyboard and tablet in 2-player mode to grow 18 crops and hybrids — from daisies and Ira&rsquo;s rare red tulip to silly cotton candy and pizza plants. Refill your watering can at the well or duck pond, watch 5-minute weather cycles add Rainbow, Golden, and Frosted traits, hatch 8 helper pets, trade with Merchant Milo, save a garden postcard, and expand your garden.
+      </p>
     </section>
 
     <footer class="mt-8 text-center text-base opacity-80">
