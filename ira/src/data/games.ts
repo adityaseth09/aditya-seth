@@ -8,7 +8,7 @@ export const SITE_NAME = "Ira's Games";
 export const SITE_URL = "https://ira.seth.ltd";
 export const HOME_TITLE = "Ira's Games — Free Kid-Friendly Browser Games (1 & 2 Player)";
 export const HOME_DESCRIPTION =
-  "Play free, ad-free browser games designed by Ira (age 8): Cozy Crops, Clam Collector, Food Run, and Tag Time. Fun 1 & 2 player games for kids with no login!";
+  "Play free, ad-free browser games designed by Ira (age 8): Planet Odyssey Explorers, Cozy Crops, Clam Collector, Food Run, and Tag Time. Fun 1 & 2 player games for kids with no login!";
 
 export interface GameInfo {
   id: string;
@@ -32,6 +32,31 @@ export interface GameInfo {
 
 export const GAMES: GameInfo[] = [
   {
+    id: "planet-odyssey-explorers",
+    title: "Planet Odyssey Explorers!",
+    seoTitle: "Planet Odyssey Explorers! — Free Space Base & Science Game | Ira's Games",
+    seoDescription:
+      "Play Planet Odyssey Explorers free in your browser! Build space bases across the Solar System, make your own planet, explore Betelgeuse & Black Holes, befriend aliens, and unlock 76 science stickers. 1 or 2 players, no ads.",
+    href: "/games/planet-odyssey-explorers/",
+    emoji: "🚀",
+    color: "var(--crayon-purple)",
+    tagline:
+      "Build domes across the Solar System, drive Rover survival runs, make your own planet, explore Betelgeuse & Black Holes, befriend aliens on TRAPPIST-1e, try Eyeball Juice & Alien Ice Cream, and unlock 76 stickers!",
+    badges: ["👫 1 or 2 players", "🪐 29 worlds", "📖 76 stickers", "🛸 Alien shops"],
+    genre: ["Simulation", "Science", "Space", "Kids"],
+    ogImage: "/og-planet-odyssey-explorers.png",
+    ogImageAlt: "Planet Odyssey Explorers! — a free real-science space base game for kids on Ira's Games",
+    updated: "2026-12-28",
+    sketch: {
+      src: "/planet-odyssey-explorers-card.svg",
+      alt: "A Mars space base with glass domes, pink LED greenhouse, solar panel, Rover, Saturn, and a waving green-headed alien in a white space suit",
+      width: 640,
+      height: 400,
+      caption: "build bases, invent planets, meet aliens & unlock 76 stickers!",
+    },
+    isNew: true,
+  },
+  {
     id: "cozy-crops",
     title: "Cozy Crops!",
     seoTitle: "Cozy Crops! — Free Cozy Garden Game for Kids | Ira's Games",
@@ -54,7 +79,6 @@ export const GAMES: GameInfo[] = [
       height: 400,
       caption: "plant, water, hatch pets & grow GIANT crops!",
     },
-    isNew: true,
   },
   {
     id: "clam-collector",

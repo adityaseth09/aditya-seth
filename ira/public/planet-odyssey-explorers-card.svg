@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Planet Odyssey Explorers: Mars base with glass domes, pink LED greenhouse, solar panel, Rover, Saturn, UFO, and a green-headed alien in a white space suit">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1740"/>
+      <stop offset="55%" stop-color="#5c2838"/>
+      <stop offset="100%" stop-color="#d46b4c"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5cf2d2" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#5cf2d2" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="400" fill="url(#sky)"/>
+  <!-- Stars -->
+  <g fill="#fff">
+    <circle cx="52" cy="48" r="2.2"/><circle cx="118" cy="96" r="1.6"/><circle cx="204" cy="42" r="2.4"/>
+    <circle cx="290" cy="76" r="1.5"/><circle cx="386" cy="54" r="2.2"/><circle cx="445" cy="112" r="1.8"/>
+    <circle cx="602" cy="44" r="2"/><circle cx="585" cy="148" r="1.5"/><circle cx="164" cy="146" r="1.8"/>
+  </g>
+
+  <!-- Saturn -->
+  <g transform="translate(520 96) rotate(-14)">
+    <ellipse cx="0" cy="0" rx="68" ry="17" fill="none" stroke="#f5e4b8" stroke-width="10" opacity="0.88"/>
+    <circle cx="0" cy="0" r="38" fill="#ebd498" stroke="#34323b" stroke-width="3.5"/>
+    <path d="M-36,-8 Q0,-2 36,-10" fill="none" stroke="#c7a461" stroke-width="6" opacity="0.65"/>
+    <path d="M-68,0 A68,17 0 0,0 68,0" fill="none" stroke="#f5e4b8" stroke-width="10"/>
+  </g>
+
+  <!-- Mars Ridge & Ground -->
+  <path d="M0 245 Q150 185 310 228 T640 218 V400 H0 Z" fill="#9c3c24" opacity="0.65"/>
+  <path d="M0 264 Q320 244 640 266 V400 H0 Z" fill="#b95335" stroke="#e07a55" stroke-width="5"/>
+  <ellipse cx="95" cy="346" rx="44" ry="12" fill="#8f3b23" opacity="0.45"/>
+  <ellipse cx="520" cy="356" rx="52" ry="14" fill="#8f3b23" opacity="0.45"/>
+
+  <!-- Glass Tunnels -->
+  <line x1="126" y1="262" x2="314" y2="262" stroke="#34323b" stroke-width="14"/>
+  <line x1="126" y1="262" x2="314" y2="262" stroke="#d2f5ff" stroke-width="9"/>
+
+  <!-- Left Greenhouse Dome (pink LED + green space lettuce!) -->
+  <g transform="translate(120 278)">
+    <rect x="-46" y="-8" width="92" height="12" rx="6" fill="#edf1f7" stroke="#34323b" stroke-width="3"/>
+    <path d="M-42,-8 A42,42 0 0,1 42,-8 Z" fill="#ff8ad4" opacity="0.42"/>
+    <rect x="-28" y="-34" width="56" height="6" rx="3" fill="#ff57cb" stroke="#34323b" stroke-width="2.5"/>
+    <circle cx="-18" cy="-15" r="8" fill="#52c459" stroke="#34323b" stroke-width="2.5"/>
+    <circle cx="0" cy="-15" r="9" fill="#52c459" stroke="#34323b" stroke-width="2.5"/>
+    <circle cx="18" cy="-15" r="8" fill="#52c459" stroke="#34323b" stroke-width="2.5"/>
+    <path d="M-42,-8 A42,42 0 0,1 42,-8 Z" fill="none" stroke="#34323b" stroke-width="3.2"/>
+  </g>
+
+  <!-- Solar Panel -->
+  <g transform="translate(228 282)">
+    <rect x="-6" y="-30" width="12" height="32" fill="#b9c4d1" stroke="#34323b" stroke-width="3"/>
+    <g transform="translate(0 -38) rotate(-12)">
+      <rect x="-34" y="-14" width="68" height="26" rx="4" fill="#2d6ac4" stroke="#34323b" stroke-width="3"/>
+      <line x1="-12" y1="-14" x2="-12" y2="12" stroke="#9be0ff" stroke-width="2"/>
+      <line x1="12" y1="-14" x2="12" y2="12" stroke="#9be0ff" stroke-width="2"/>
+      <line x1="-34" y1="-1" x2="34" y2="-1" stroke="#9be0ff" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- Center Hub Dome -->
+  <g transform="translate(332 278)">
+    <rect x="-54" y="-8" width="108" height="14" rx="7" fill="#edf1f7" stroke="#34323b" stroke-width="3"/>
+    <path d="M-48,-8 A48,48 0 0,1 48,-8 Z" fill="#ffeead" opacity="0.5"/>
+    <rect x="-18" y="-38" width="36" height="18" rx="4" fill="#3b82d6" stroke="#34323b" stroke-width="2.5"/>
+    <circle cx="-7" cy="-29" r="3.5" fill="#ffe57a"/>
+    <rect x="-10" y="-22" width="20" height="16" rx="8" fill="#c8d2de" stroke="#34323b" stroke-width="2.5"/>
+    <path d="M-48,-8 A48,48 0 0,1 48,-8 Z" fill="none" stroke="#34323b" stroke-width="3.2"/>
+  </g>
+
+  <!-- Chunky 6-wheel Rover -->
+  <g transform="translate(526 308)">
+    <rect x="-32" y="-14" width="64" height="22" rx="8" fill="#ffd159" stroke="#34323b" stroke-width="3"/>
+    <rect x="-30" y="-3" width="60" height="6" fill="#4a90d9"/>
+    <path d="M-8,-14 A15,15 0 0,1 22,-14 Z" fill="#b4ecff" stroke="#34323b" stroke-width="3"/>
+    <line x1="-18" y1="-14" x2="-18" y2="-30" stroke="#34323b" stroke-width="3"/>
+    <circle cx="-18" cy="-32" r="5" fill="#ff70a6" stroke="#34323b" stroke-width="2.5"/>
+    <circle cx="-20" cy="10" r="9" fill="#383a47" stroke="#34323b" stroke-width="2.5"/>
+    <circle cx="0" cy="10" r="9" fill="#383a47" stroke="#34323b" stroke-width="2.5"/>
+    <circle cx="20" cy="10" r="9" fill="#383a47" stroke="#34323b" stroke-width="2.5"/>
+  </g>
+
+  <!-- Glowing UFO + Ira's Classic Alien (Green pear head, black eyes, WHITE suit, NO helmet bowl, NO backpack!) -->
+  <g transform="translate(174 134)">
+    <polygon points="-22,12 22,12 52,110 -52,110" fill="url(#beam)"/>
+    <path d="M-24,-2 A24,22 0 0,1 24,-2 Z" fill="#82f5e8" stroke="#34323b" stroke-width="3"/>
+    <ellipse cx="0" cy="6" rx="46" ry="14" fill="#d8e3ed" stroke="#34323b" stroke-width="3"/>
+    <circle cx="-28" cy="8" r="4" fill="#ff78c8"/>
+    <circle cx="-14" cy="10" r="4" fill="#ffe169"/>
+    <circle cx="0" cy="11" r="4" fill="#5ce1e6"/>
+    <circle cx="14" cy="10" r="4" fill="#7ef29d"/>
+    <circle cx="28" cy="8" r="4" fill="#b57cff"/>
+  </g>
+
+  <g transform="translate(174 226)">
+    <!-- White suit legs & body (no backpack, no helmet bowl!) -->
+    <rect x="-8" y="-12" width="6.5" height="14" rx="3" fill="#fff" stroke="#34323b" stroke-width="2.5"/>
+    <rect x="1.5" y="-12" width="6.5" height="14" rx="3" fill="#fff" stroke="#34323b" stroke-width="2.5"/>
+    <rect x="-11" y="-32" width="22" height="22" rx="7" fill="#fff" stroke="#34323b" stroke-width="2.5"/>
+    <circle cx="0" cy="-23" r="3" fill="#5bd669" stroke="#34323b" stroke-width="1.5"/>
+    <rect x="-16" y="-29" width="5.5" height="14" rx="3" fill="#fff" stroke="#34323b" stroke-width="2.5"/>
+    <rect x="10.5" y="-35" width="5.5" height="14" rx="3" transform="rotate(38 13 -28)" fill="#fff" stroke="#34323b" stroke-width="2.5"/>
+    <!-- Green pear head -->
+    <path d="M0,-33 C-10,-34 -16,-44 -14,-52 C-12,-61 -5,-64 0,-64 C5,-64 12,-61 14,-52 C16,-44 10,-34 0,-33 Z" fill="#74e06c" stroke="#34323b" stroke-width="2.8"/>
+    <!-- Big black oval eyes -->
+    <ellipse cx="-5.5" cy="-47" rx="4.5" ry="6.5" transform="rotate(14 -5.5 -47)" fill="#0e0f17"/>
+    <ellipse cx="5.5" cy="-47" rx="4.5" ry="6.5" transform="rotate(-14 5.5 -47)" fill="#0e0f17"/>
+    <circle cx="-6.8" cy="-49.5" r="1.4" fill="#fff"/>
+    <circle cx="4.2" cy="-49.5" r="1.4" fill="#fff"/>
+    <path d="M-3,-39.5 Q0,-36.5 3,-39.5" fill="none" stroke="#1f5222" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <text x="24" y="48" font-family="Chalkboard SE, Comic Sans MS, cursive" font-size="28" font-weight="700" fill="#ffe169" stroke="#34323b" stroke-width="1.2">Planet Odyssey Explorers!</text>
+</svg>

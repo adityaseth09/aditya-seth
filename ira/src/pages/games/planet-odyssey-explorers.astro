@@ -1,0 +1,152 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import GameNav from "../../components/GameNav.astro";
+import "../../styles/planet-odyssey-explorers.css";
+import { SITE_URL, buildGamePageJsonLd, getGameById } from "../../data/games";
+
+const game = getGameById("planet-odyssey-explorers");
+const jsonLd = buildGamePageJsonLd(game, Astro.site ?? SITE_URL);
+---
+
+<BaseLayout
+  title={game.seoTitle}
+  description={game.seoDescription}
+  image={game.ogImage}
+  imageAlt={game.ogImageAlt}
+  jsonLd={jsonLd}
+>
+  <main id="poe-app" class="mx-auto max-w-6xl px-2 sm:px-4 pt-3 pb-12">
+    <GameNav current="planet-odyssey-explorers" title="Planet Odyssey Explorers!" />
+    <p class="text-center text-base font-bold text-[color:var(--crayon-purple)] mb-2 sm:hidden">
+      📱 turn your phone sideways for a bigger galaxy!
+    </p>
+
+    <div class="game-frame">
+      <canvas id="poe-canvas" aria-label="Planet Odyssey Explorers canvas"></canvas>
+
+      <div class="poe-top-stack">
+        <div id="poe-hud-top" class="poe-hud-top">
+          <div class="poe-hud-cluster">
+            <span id="poe-world-pill" class="poe-pill poe-pill-space">🔴 Mars</span>
+            <span id="poe-coins" class="poe-pill poe-pill-gold">🪙 80</span>
+            <span id="poe-res-ice" class="poe-pill poe-pill-ice" title="Ice (melts to Water)">🧊 4</span>
+            <span id="poe-res-rock" class="poe-pill poe-pill-rock" title="Rocks & Metal (for Building)">🪨 6</span>
+            <span id="poe-res-crystal" class="poe-pill poe-pill-crystal" title="Crystals (Science & Upgrades)">💎 2</span>
+            <span id="poe-res-lettuce" class="poe-pill poe-pill-lettuce" title="Space Lettuce (share with Aliens!)">🥬 1</span>
+          </div>
+          <div class="poe-hud-cluster">
+            <button id="poe-btn-galaxy" class="poe-hud-btn poe-btn-purple">🌌 Galaxy</button>
+            <button id="poe-btn-make-planet" class="poe-hud-btn poe-btn-pink" title="Make Your Own Planet!">➕ Planet</button>
+            <button id="poe-btn-supernova" class="poe-hud-btn poe-btn-orange" title="Supernova Life Cycle">💥 Star Lab</button>
+            <button id="poe-btn-compare" class="poe-hud-btn poe-btn-blue" title="Compare Planet Sizes">📏 Sizes</button>
+            <button id="poe-btn-stickers" class="poe-hud-btn poe-btn-green">📖 <span id="poe-sticker-count">0/76</span></button>
+            <button id="poe-btn-postcard" class="poe-hud-btn" title="Save Space Postcard">📸</button>
+            <button id="poe-btn-settings" class="poe-hud-btn" title="Settings & Save Code">⚙️</button>
+            <button id="poe-btn-music" class="poe-hud-btn poe-btn-teal" title="Switch Space Music (Silly / Cozy)">🤪 Music</button>
+            <button id="poe-btn-mute" class="poe-hud-btn" title="Toggle Sound">🔊</button>
+          </div>
+        </div>
+
+        <div id="poe-status-strip" class="poe-status-strip" hidden>
+          <span class="poe-meter"><span class="poe-meter-lbl">🫁 Air</span><span class="poe-bar"><i id="poe-bar-air"></i></span></span>
+          <span class="poe-meter"><span class="poe-meter-lbl">⚡ Power</span><span class="poe-bar"><i id="poe-bar-power"></i></span></span>
+          <span class="poe-meter"><span class="poe-meter-lbl">💧 Water</span><span class="poe-bar"><i id="poe-bar-water"></i></span></span>
+          <span id="poe-weather-pill" class="poe-weather-pill">🌤️ Clear</span>
+        </div>
+
+        <div id="poe-banner" class="poe-banner" hidden>
+          <span id="poe-banner-text"></span>
+          <button id="poe-banner-btn" class="poe-banner-btn">Done</button>
+        </div>
+      </div>
+
+      <div id="poe-toasts" class="poe-toasts" aria-live="polite"></div>
+      <div id="poe-hotbar" class="poe-hotbar" hidden></div>
+
+      <div id="poe-start-overlay" class="poe-start-overlay">
+        <div class="poe-start-card">
+          <p class="poe-eyebrow">🚀 REAL-SCIENCE SPACE BASE ADVENTURE</p>
+          <h2 class="poe-start-title">Who's launching today?</h2>
+          <div id="poe-char-picker" class="poe-char-picker"></div>
+          <div class="poe-start-buttons">
+            <button id="poe-start-1p" class="poe-btn poe-btn-green poe-btn-lg">1 Player</button>
+            <button id="poe-start-2p" class="poe-btn poe-btn-blue poe-btn-lg">2 Players!</button>
+            <button id="poe-start-galaxy" class="poe-btn poe-btn-purple poe-btn-lg">🌌 Galaxy Map</button>
+          </div>
+          <p class="poe-start-hint">Build domes &amp; LED greenhouses · Drive your Rover · Make your own planet · Befriend aliens &amp; visit TRAPPIST-1e!</p>
+        </div>
+      </div>
+
+      <div id="poe-modal-backdrop" class="poe-modal-backdrop" hidden>
+        <div id="poe-modal-content" class="poe-modal-card" role="dialog" aria-modal="true"></div>
+      </div>
+
+      <div id="poe-touch-controls" class="poe-touch-controls">
+        <div class="poe-touch-pad" data-touch-player="p1">
+          <div class="poe-dpad">
+            <button class="poe-dpad-btn poe-up" data-dir="up">▲</button>
+            <button class="poe-dpad-btn poe-left" data-dir="left">◀</button>
+            <button class="poe-dpad-btn poe-right" data-dir="right">▶</button>
+            <button class="poe-dpad-btn poe-down" data-dir="down">▼</button>
+          </div>
+          <button class="poe-touch-action" data-action="p1">Act</button>
+        </div>
+        <div class="poe-touch-pad poe-touch-p2" data-touch-player="p2">
+          <div class="poe-dpad">
+            <button class="poe-dpad-btn poe-up" data-dir="up">▲</button>
+            <button class="poe-dpad-btn poe-left" data-dir="left">◀</button>
+            <button class="poe-dpad-btn poe-right" data-dir="right">▶</button>
+            <button class="poe-dpad-btn poe-down" data-dir="down">▼</button>
+          </div>
+          <button class="poe-touch-action poe-act-p2" data-action="p2">Act</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="poe-rules" aria-label="How to play">
+      <div class="poe-rule-card">
+        <div class="poe-rule-icon">🏠</div>
+        <p><strong>Build your base!</strong> Ground domes on rocky worlds &amp; floating Sky-Pods on gas giants!</p>
+      </div>
+      <div class="poe-rule-card">
+        <div class="poe-rule-icon">🚙</div>
+        <p><strong>Rover survival runs!</strong> Collect Ice, Rocks &amp; Crystals — low air safely beams you home!</p>
+      </div>
+      <div class="poe-rule-card">
+        <div class="poe-rule-icon">➕</div>
+        <p><strong>Make your own planet!</strong> Pick color, rings, weather &amp; gravity — earn <em>First Created Planet!</em></p>
+      </div>
+      <div class="poe-rule-card">
+        <div class="poe-rule-icon">🛸</div>
+        <p><strong>Befriend aliens!</strong> Share space lettuce to visit <strong>TRAPPIST-1e</strong>, Eyeball Juice &amp; Alien Ice Cream!</p>
+      </div>
+      <div class="poe-rule-card">
+        <div class="poe-rule-icon">💥</div>
+        <p><strong>Explore deep space!</strong> Betelgeuse, Black Hole lensing, Supernova Life Cycle &amp; <strong>76 Stickers!</strong></p>
+      </div>
+      <div class="poe-controls-strip">
+        <span><strong>P1:</strong> WASD + Space / E</span>
+        <span><strong>P2:</strong> Arrow Keys + Enter / .</span>
+        <span><strong>Mouse / Touch:</strong> Click domes, build slots, Rover, characters, UFOs &amp; shops for funny sounds!</span>
+      </div>
+    </section>
+
+    <section class="sketchy bg-white/75 p-4 mt-6 text-base sm:text-lg leading-relaxed" aria-labelledby="aboutGame">
+      <h2 id="aboutGame" class="text-2xl font-bold text-[color:var(--crayon-purple)] mb-1">About Planet Odyssey Explorers!</h2>
+      <p>
+        Planet Odyssey Explorers is a free, ad-free, real-science space base building game designed by Ira (age 8) for 1 or 2 players. Explore all 8 planets, icy moons like Europa and Enceladus, famous stars like Betelgeuse, Black Hole light-bending, gravitational wave mergers, and secret wormholes. Build connected glass domes and pink LED greenhouses, drive Rover survival runs, create your own planets with the + Planet builder, befriend classic green-headed aliens in white space suits to visit TRAPPIST-1e&rsquo;s wacky Eyeball Juice bakery and Alien Ice Cream maker, and collect 76 science stickers — all with silly giggly space music and unique character sounds!
+      </p>
+    </section>
+
+    <footer class="mt-8 text-center text-base opacity-80">
+      hand-designed by Ira (pronounced Era) · typed by Dad · <a href="/" class="underline decoration-[color:var(--crayon-blue)] decoration-wavy">ira.seth.ltd</a>
+    </footer>
+  </main>
+</BaseLayout>
+
+<script is:inline>
+  window.__POE_ASSET_BASE__ = "/planet-odyssey-explorers/";
+</script>
+<script>
+  import "../../scripts/planet-odyssey-explorers/main.js";
+</script>
