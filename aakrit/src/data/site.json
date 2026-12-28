@@ -326,11 +326,15 @@
 	"gallery": [
 		{
 			"src": "/images/zukertort-champions-2023.jpg",
+			"width": 1920,
+			"height": 1131,
 			"caption": "Dutch Youth Club Team Champions 2023 — Zukertort Amstelveen (Aakrit, front row)",
 			"credit": "Photo: Amstelveens Nieuwsblad"
 		},
 		{
-			"src": "/images/sc-weisse-dame-dvm-2021.png",
+			"src": "/images/sc-weisse-dame-dvm-2021.jpg",
+			"width": 600,
+			"height": 450,
 			"caption": "SC Weisse Dame, German Youth Team Championship U10 2021 — Aakrit on board 1",
 			"credit": "Photo: Deutsche Schachjugend"
 		}

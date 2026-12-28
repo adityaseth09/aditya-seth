@@ -1,0 +1,26 @@
+{
+  "name": "Neha Seth — Frontend Engineer",
+  "short_name": "Neha Seth",
+  "description": "10+ years building consumer-facing web apps — the last three on payments and checkout.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0a12",
+  "theme_color": "#0d0a12",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

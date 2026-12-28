@@ -1,0 +1,26 @@
+{
+  "name": "Aakrit Seth — Chess Coach",
+  "short_name": "Aakrit Seth",
+  "description": "Two-time Berlin Youth Champion. Online chess coaching for kids and teens in English, German, or Hindi.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e1310",
+  "theme_color": "#0e1310",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

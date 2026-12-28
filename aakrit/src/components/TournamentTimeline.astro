@@ -47,7 +47,7 @@ const flagFor: Record<string, string> = {
 			{
 				site.gallery.map((photo) => (
 					<figure class="card-surface overflow-hidden">
-						<img src={photo.src} alt={photo.caption} loading="lazy" width="960" class="aspect-[16/10] w-full object-cover" />
+						<img src={photo.src} alt={photo.caption} loading="lazy" width={photo.width} height={photo.height} class="aspect-[16/10] w-full object-cover" />
 						<figcaption class="border-t border-border/60 px-5 py-3 text-[12px] text-muted">
 							{photo.caption} &middot; <span class="opacity-70">{photo.credit}</span>
 						</figcaption>

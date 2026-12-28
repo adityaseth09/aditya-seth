@@ -9,22 +9,24 @@ interface Props {
 }
 
 const {
-	title = `${site.profile.name} — ${site.profile.title}`,
-	description = site.profile.tagline,
+	title = 'Aakrit Seth — FIDE-Rated Online Chess Coach for Kids & Teens',
+	description = '2× Berlin Youth Champion & Dutch Youth Team Champion (peak FIDE 2012). Online 1-on-1 chess coaching for kids and teens in English, German, or Hindi.',
 	noindex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og-image.png', Astro.site);
+const robotsContent = noindex
+	? 'noindex, follow'
+	: 'index, follow, max-image-preview:large, max-snippet:-1';
 
-const jsonLd = {
-	'@context': 'https://schema.org',
+const personNode = {
 	'@type': 'Person',
 	name: site.profile.name,
 	jobTitle: site.profile.title,
 	url: Astro.site,
 	email: `mailto:${site.profile.email}`,
-	description: site.profile.tagline,
+	description,
 	knowsLanguage: ['en', 'de', 'hi'],
 	address: {
 		'@type': 'PostalAddress',
@@ -42,6 +44,24 @@ const jsonLd = {
 		})),
 	sameAs: Object.values(site.links),
 };
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		personNode,
+		{
+			'@type': 'FAQPage',
+			mainEntity: site.faq.map((item) => ({
+				'@type': 'Question',
+				name: item.q,
+				acceptedAnswer: {
+					'@type': 'Answer',
+					text: item.a,
+				},
+			})),
+		},
+	],
+};
 ---
 
 <!doctype html>
@@ -53,9 +73,15 @@ const jsonLd = {
 		<meta name="author" content={site.profile.name} />
 		<meta name="theme-color" content="#0e1310" media="(prefers-color-scheme: dark)" />
 		<meta name="theme-color" content="#f8f4ec" media="(prefers-color-scheme: light)" />
+		<meta name="robots" content={robotsContent} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		{noindex && <meta name="robots" content="noindex" />}
+		<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/manifest.webmanifest" />
+		<link rel="sitemap" href="/sitemap.xml" />
 		{!noindex && <link rel="canonical" href={canonicalURL} />}
+		<meta property="og:site_name" content={site.profile.name} />
+		<meta property="og:locale" content="en_US" />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
@@ -68,6 +94,7 @@ const jsonLd = {
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image:alt" content={title} />
 		<title>{title}</title>
 		<script is:inline>
 			(function () {

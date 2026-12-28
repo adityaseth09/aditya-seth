@@ -7,7 +7,7 @@ import '../styles/devtools.css';
 
 const { profile, devices, markets, paymentMethods, lighthouse } = resume;
 const title = `${profile.name} — résumé, inspected`;
-const description = `Open ${profile.name}'s résumé in DevTools: inspect the DOM of her career, watch ${paymentMethods.length} payment methods fire across ${markets.length} markets in the Network panel, run Lighthouse on her skills, and edit a live component in Sources.`;
+const description = `Inspect ${profile.name}'s résumé in DevTools: explore the DOM of her career, watch ${paymentMethods.length} payment methods across ${markets.length} markets, run Lighthouse, and edit live components.`;
 
 const tabs = [
 	['elements', 'Elements'],
@@ -43,7 +43,7 @@ for (const f of SOURCES) {
 				<svg class="h-4.5 w-4.5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 					<path stroke-linecap="round" stroke-linejoin="round" d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16" />
 				</svg>
-				<span class="truncate"><span class="text-muted">DevTools —</span> <b class="font-medium">{profile.name}</b><span class="hidden text-muted sm:inline"> · résumé, inspected</span></span>
+				<h1 class="truncate font-mono text-[12.5px] font-normal text-text"><span class="text-muted">DevTools —</span> <b class="font-medium">{profile.name}</b><span class="hidden text-muted sm:inline"> · résumé, inspected</span></h1>
 			</a>
 			<div class="flex items-center gap-2">
 				<a href="/" id="classic-view" class="hidden h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-[12.5px] text-muted transition hover:border-accent/50 hover:text-text md:inline-flex">
@@ -58,6 +58,7 @@ for (const f of SOURCES) {
 		</header>
 
 		<!-- Browser -->
+		<main id="main" class="contents">
 		<div class="dt-browser">
 			<div class="dt-chrome">
 				<div class="dt-tabstrip" aria-hidden="true">
@@ -304,6 +305,7 @@ for (const f of SOURCES) {
 				</div>
 			</div>
 		</section>
+		</main>
 	</div>
 
 	<script>

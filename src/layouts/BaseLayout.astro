@@ -9,13 +9,16 @@ interface Props {
 }
 
 const {
-	title = `${resume.profile.name} — ${resume.profile.title}`,
-	description = resume.profile.hook,
+	title = `${resume.profile.name} — SRE Engineering Manager & Infra Leader`,
+	description = 'SRE Engineering Manager with 20+ years optimizing cloud and on-prem systems — $40M+/yr saved across 20k+ MySQL servers in Amsterdam.',
 	noindex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og-image.png', Astro.site);
+const robotsContent = noindex
+	? 'noindex, follow'
+	: 'index, follow, max-image-preview:large, max-snippet:-1';
 
 const jsonLd = {
 	'@context': 'https://schema.org',
@@ -46,9 +49,15 @@ const jsonLd = {
 		<meta name="author" content={resume.profile.name} />
 		<meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
 		<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+		<meta name="robots" content={robotsContent} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		{noindex && <meta name="robots" content="noindex" />}
+		<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/manifest.webmanifest" />
+		<link rel="sitemap" href="/sitemap.xml" />
 		{!noindex && <link rel="canonical" href={canonicalURL} />}
+		<meta property="og:site_name" content={resume.profile.name} />
+		<meta property="og:locale" content="en_US" />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
@@ -61,6 +70,7 @@ const jsonLd = {
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image:alt" content={title} />
 		<title>{title}</title>
 		<script is:inline>
 			(function () {
