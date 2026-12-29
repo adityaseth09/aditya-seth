@@ -123,6 +123,7 @@ const jumpsFor: Record<string, { heading: string; links: JumpLink[] }> = {
 };
 
 const shortTitle: Record<string, string> = {
+  "yum-across-the-universe": "Yum Universe!",
   "planet-odyssey-explorers": "Planet Odyssey!",
   "cozy-crops": "Cozy Crops!",
   "clam-collector": "Clam Collector!",
@@ -131,6 +132,7 @@ const shortTitle: Record<string, string> = {
 };
 
 const shortSummary: Record<string, string> = {
+  "yum-across-the-universe": "197 countries · 6 space stops",
   "planet-odyssey-explorers": "29 worlds · 76 stickers",
   "cozy-crops": "18 crops · 8 pets",
   "clam-collector": "3 seas · 8 levels",
@@ -139,6 +141,7 @@ const shortSummary: Record<string, string> = {
 };
 
 const tapeBg: Record<string, string> = {
+  "yum-across-the-universe": "rgba(224, 127, 176, 0.56)",
   "planet-odyssey-explorers": "rgba(154, 111, 208, 0.52)",
   "cozy-crops": "rgba(94, 170, 97, 0.52)",
   "clam-collector": "rgba(74, 144, 217, 0.52)",
@@ -160,6 +163,12 @@ const crew = [
   { id: "ira", name: "Ira", note: "now playing! ⭐" },
 ];
 
+const iraFriends = [
+  { id: "myrah", name: "Myrah", note: "one of Ira's friends! · two pigtails (M-Y-R-A-H)" },
+  { id: "kritu", name: "Kritu", note: "one of Ira's friends! · one pigtail (K-R-I-T-U)" },
+  { id: "martina", name: "Martina", note: "one of Ira's friends! · one big braid" },
+];
+
 const sketches = [
   { src: "/ira-sketch-food-run.jpg", alt: "Ira's hand-drawn design for Food Run", width: 1024, height: 768, caption: "Food Run — the energy bar and the sugar box!" },
   { src: "/ira-sketch-obstacle-course.jpg", alt: "Ira's hand-drawn sketch of the obstacle course with lava, keys, coins, a lever and doors", width: 1024, height: 768, caption: "Tag Time — lava, keys, doors!" },
@@ -171,7 +180,7 @@ const sketches = [
   title={HOME_TITLE}
   description={HOME_DESCRIPTION}
   image="/og-image.png"
-  imageAlt="Ira's Games — Planet Odyssey Explorers, Cozy Crops, Clam Collector, Food Run, and Tag Time"
+  imageAlt="Ira's Games — Yum Across the Universe, Planet Odyssey Explorers, Cozy Crops, Clam Collector, Food Run, and Tag Time"
   jsonLd={homeJsonLd}
 >
   <main class="arcade-home mx-auto flex h-[100dvh] max-w-6xl flex-col overflow-hidden px-2.5 sm:px-5 pt-2 sm:pt-3 pb-1.5 sm:pb-2.5">
@@ -281,25 +290,6 @@ const sketches = [
             </div>
           </article>
         ))}
-
-        <!-- 6th Symmetrical Slot: Ira's Next Game! -->
-        <article class="coming-soon relative flex min-h-0 flex-col items-center justify-center p-2 sm:p-4 text-center">
-          <span class="tape tape-alt" style="background: rgba(242, 193, 78, 0.72);" aria-hidden="true"></span>
-          <p class="text-[clamp(1.7rem,5vw,2.8rem)] leading-none mb-1.5 sparkle" aria-hidden="true">✏️📓</p>
-          <h2 class="font-bold text-[color:var(--crayon-green)] text-[clamp(0.98rem,3.2vw,1.5rem)] leading-tight">
-            Ira's next game&hellip;
-          </h2>
-          <p class="mt-1 text-[clamp(0.7rem,2.1vw,0.92rem)] font-bold text-[color:var(--ink)]/70 leading-snug max-w-[18ch]">
-            being drawn right now! Check back soon.
-          </p>
-          <button
-            type="button"
-            class="mt-2 sm:mt-3 crayon-btn card-sub-btn bg-[color:var(--crayon-purple)]"
-            data-open-modal="modal-sketches"
-          >
-            See Sketches &#128220;
-          </button>
-        </article>
       </div>
     </section>
 
@@ -395,6 +385,37 @@ const sketches = [
           </li>
         ))}
       </ul>
+
+      <div class="mt-4 text-center">
+        <button
+          id="crewExpandBtn"
+          type="button"
+          class="crayon-btn text-base px-5 py-2"
+          style="background: var(--crayon-purple);"
+          aria-expanded="false"
+          aria-controls="crewFriendsSection"
+        >
+          Expand! See Ira's friends ✨
+        </button>
+      </div>
+
+      <section id="crewFriendsSection" class="mt-4 pt-3 border-t-2 border-dashed border-[color:var(--ink)]/25" hidden>
+        <h3 class="text-xl sm:text-2xl font-bold text-[color:var(--crayon-pink)] text-center">
+          Here are some of Ira's friends! 💖
+        </h3>
+        <p class="text-xs sm:text-sm font-bold opacity-75 text-center mb-3">
+          starring in Yum Across the Universe!
+        </p>
+        <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+          {iraFriends.map((c, i) => (
+            <li class={`${i % 2 ? "sketchy" : "sketchy-alt"} bg-white/90 p-2 text-center`}>
+              <canvas class="crew-canvas mx-auto block" data-char={c.id} width="110" height="128" aria-hidden="true"></canvas>
+              <p class="text-lg font-bold">{c.name}</p>
+              <p class="text-xs opacity-75">{c.note}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   </div>
 
@@ -645,6 +666,17 @@ const sketches = [
   document.querySelectorAll<HTMLElement>('[data-open-modal="modal-crew"]').forEach((btn) => {
     btn.addEventListener("click", () => requestAnimationFrame(drawCrewOnce));
   });
+  const expandBtn = document.getElementById("crewExpandBtn");
+  const friendsSection = document.getElementById("crewFriendsSection");
+  if (expandBtn && friendsSection) {
+    expandBtn.addEventListener("click", () => {
+      const opening = friendsSection.hidden;
+      friendsSection.hidden = !opening;
+      expandBtn.setAttribute("aria-expanded", String(opening));
+      expandBtn.textContent = opening ? "Hide Ira's friends ▲" : "Expand! See Ira's friends ✨";
+      if (opening) requestAnimationFrame(drawCrewOnce);
+    });
+  }
   const draw = (now: number) => {
     if (crewModal && !crewModal.hidden) drawCrewOnce(now);
     if (!reduce) requestAnimationFrame(draw);

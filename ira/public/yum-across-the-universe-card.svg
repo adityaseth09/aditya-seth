@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Yum Across the Universe: Rocket Food Truck with Earth, Moon, TRAPPIST-1e alien, chef Ira, and Eyeball Goulash bowl">
+  <defs>
+    <linearGradient id="ySky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1747"/>
+      <stop offset="55%" stop-color="#5a3275"/>
+      <stop offset="100%" stop-color="#f28fb0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#ySky)"/>
+  <!-- Stars -->
+  <g fill="#fff">
+    <circle cx="54" cy="48" r="2.5"/><circle cx="132" cy="84" r="1.8"/><circle cx="235" cy="36" r="2.2"/>
+    <circle cx="348" cy="52" r="2"/><circle cx="478" cy="44" r="2.5"/><circle cx="592" cy="92" r="2"/>
+    <circle cx="188" cy="144" r="1.6"/><circle cx="412" cy="136" r="1.8"/>
+  </g>
+  <!-- Moon -->
+  <circle cx="96" cy="96" r="34" fill="#d8dbe3" stroke="#34323b" stroke-width="3.5"/>
+  <circle cx="84" cy="88" r="6" fill="#adb2bf"/><circle cx="108" cy="108" r="8" fill="#adb2bf"/>
+  <!-- Earth -->
+  <circle cx="536" cy="88" r="42" fill="#4a90d9" stroke="#34323b" stroke-width="3.5"/>
+  <ellipse cx="526" cy="80" rx="18" ry="11" fill="#5eaa61" transform="rotate(-15 526 80)"/>
+  <ellipse cx="550" cy="100" rx="14" ry="9" fill="#5eaa61"/>
+  <!-- Ground -->
+  <path d="M0 282 Q320 264 640 282 V400 H0 Z" fill="#4e8f7b" stroke="#2f2d38" stroke-width="4"/>
+  <!-- Rocket Food Truck -->
+  <polygon points="74,230 34,252 74,274" fill="#ff9f43"/>
+  <polygon points="74,242 50,252 74,262" fill="#ffe04d"/>
+  <rect x="74" y="168" width="236" height="122" rx="22" fill="#fff9ee" stroke="#2f2d38" stroke-width="4"/>
+  <path d="M294,174 Q362,229 294,284 Z" fill="#e04f4f" stroke="#2f2d38" stroke-width="4"/>
+  <circle cx="312" cy="228" r="12" fill="#9be8ff" stroke="#2f2d38" stroke-width="3"/>
+  <rect x="78" y="256" width="222" height="14" fill="#9a6fd0"/>
+  <rect x="108" y="196" width="144" height="52" rx="10" fill="#ffefc2" stroke="#2f2d38" stroke-width="3.5"/>
+  <!-- Rainbow awning -->
+  <g stroke="#2f2d38" stroke-width="2.5">
+    <rect x="102" y="182" width="22" height="22" rx="5" fill="#e04f4f"/>
+    <rect x="124" y="182" width="22" height="22" rx="5" fill="#ef8f4a"/>
+    <rect x="146" y="182" width="22" height="22" rx="5" fill="#f2c14e"/>
+    <rect x="168" y="182" width="22" height="22" rx="5" fill="#5eaa61"/>
+    <rect x="190" y="182" width="22" height="22" rx="5" fill="#4a90d9"/>
+    <rect x="212" y="182" width="22" height="22" rx="5" fill="#9a6fd0"/>
+    <rect x="234" y="182" width="22" height="22" rx="5" fill="#e07fb0"/>
+  </g>
+  <circle cx="128" cy="292" r="21" fill="#34323b"/><circle cx="128" cy="292" r="8" fill="#f2c14e"/>
+  <circle cx="268" cy="292" r="21" fill="#34323b"/><circle cx="268" cy="292" r="8" fill="#f2c14e"/>
+  <rect x="114" y="138" width="150" height="32" rx="10" fill="#4a2b7a" stroke="#2f2d38" stroke-width="3.5"/>
+  <text x="189" y="159" text-anchor="middle" font-family="Comic Sans MS, Chalkboard SE, sans-serif" font-size="16" font-weight="bold" fill="#ffe04d">YUM TRUCK!</text>
+  <!-- Eyeball Goulash Bowl -->
+  <ellipse cx="420" cy="316" rx="46" ry="20" fill="#d93860" stroke="#2f2d38" stroke-width="3.5"/>
+  <circle cx="404" cy="310" r="10" fill="#fff" stroke="#2f2d38" stroke-width="2.5"/><circle cx="406" cy="310" r="4" fill="#2f2d38"/>
+  <circle cx="432" cy="312" r="10" fill="#fff" stroke="#2f2d38" stroke-width="2.5"/><circle cx="434" cy="312" r="4" fill="#2f2d38"/>
+  <path d="M374,316 Q420,368 466,316 Z" fill="#f2c14e" stroke="#2f2d38" stroke-width="3.5"/>
+  <!-- Green-Head TRAPPIST-1e Alien (white suit, no helmet bowl!) -->
+  <g transform="translate(534 294)">
+    <rect x="-15" y="-42" width="30" height="32" rx="10" fill="#f4f7fa" stroke="#2f2d38" stroke-width="3.5"/>
+    <circle cx="0" cy="-26" r="5" fill="#58d68d"/>
+    <rect x="-11" y="-12" width="9" height="18" rx="4" fill="#f4f7fa" stroke="#2f2d38" stroke-width="3"/>
+    <rect x="2" y="-12" width="9" height="18" rx="4" fill="#f4f7fa" stroke="#2f2d38" stroke-width="3"/>
+    <ellipse cx="0" cy="-64" rx="20" ry="23" fill="#73de7b" stroke="#2f2d38" stroke-width="3.5"/>
+    <ellipse cx="-8" cy="-65" rx="6" ry="9" fill="#15141c" transform="rotate(10 -8 -65)"/>
+    <ellipse cx="8" cy="-65" rx="6" ry="9" fill="#15141c" transform="rotate(-10 8 -65)"/>
+    <circle cx="-10" cy="-68" r="2" fill="#fff"/><circle cx="6" cy="-68" r="2" fill="#fff"/>
+    <path d="M-6,-54 Q0,-48 6,-54" fill="none" stroke="#2f2d38" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>
