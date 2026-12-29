@@ -417,12 +417,16 @@ class SoundEngine {
     });
   }
 
-  /** Speaks a food name out loud using browser Web Speech (kid-friendly normal or slow speed!). */
+  /** Speaks a food name out loud using browser Web Speech (Ira stays spelled I-R-A on screen, spoken as "Era"!). */
   speak(text, slow = false) {
     try {
       if (!('speechSynthesis' in window)) return false;
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(String(text || ''));
+      const spoken = String(text || '')
+        .replace(/\bIra's\b/gi, "Era's")
+        .replace(/\bIra\b/gi, 'Era')
+        .replace(/\bTRAPPIST-1e\b/gi, 'Trappist one E');
+      const utter = new SpeechSynthesisUtterance(spoken);
       utter.rate = slow ? 0.68 : 0.95;
       utter.pitch = 1.05;
       utter.lang = 'en-US';
