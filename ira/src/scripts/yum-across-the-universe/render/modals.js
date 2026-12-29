@@ -18,7 +18,7 @@ import {
   resolveDishForDiet,
 } from '../data/recipes.js';
 import { BASE_CUSTOM_SLOTS, MAX_CUSTOM_SLOTS, OUTFITS, TRUCK_DECOR, getNextSlotCost } from '../data/shop.js';
-import { FOOD_STORIES, TOTAL_STORIES } from '../data/stories.js';
+import { FOOD_STORIES, PRONUNCIATION_MAP, TOTAL_STORIES } from '../data/stories.js';
 import { exportSaveCode, importSaveCode, makeId } from '../state/save.js';
 import { sound } from '../audio.js';
 import { drawAlien, drawCharacter, drawRocketTruck } from './sprites.js';
@@ -160,6 +160,7 @@ export function openMenuModal(backdrop, box, state, hooks) {
               <p>${esc(resolved.desc)}</p>
               ${dish.hasSugar ? '<span class="yatu-sugar-tag">🍬 Sugar (Robo sneezes!)</span>' : ''}
               <div class="yatu-dish-actions">
+                <button type="button" class="yatu-btn yatu-btn-blue yatu-say-mini" data-say="${esc(resolved.name)}" title="Hear how to say this food!">🔊 Say It</button>
                 ${locked
                   ? `<button type="button" class="yatu-btn yatu-btn-orange" data-unlock="${dish.id}">🔓 Buy ${dish.unlockCost} 🪙</button>`
                   : `<button type="button" class="yatu-btn yatu-btn-green" data-cook="${dish.id}">🍳 Cook (+${dish.price} 🪙)</button>`
@@ -193,6 +194,11 @@ export function openMenuModal(backdrop, box, state, hooks) {
       b.onclick = () => {
         const d = dishes.find((x) => x.id === b.dataset.unlock);
         if (d && hooks.onUnlockDish(d)) render();
+      };
+    });
+    box.querySelectorAll('[data-say]').forEach((b) => {
+      b.onclick = () => {
+        if (!sound.speak(b.dataset.say, false)) hooks.onToast('Your browser does not support voice speech — try reading the Say-It spelling!');
       };
     });
   }
@@ -749,6 +755,7 @@ export function openStoriesModal(backdrop, box, state, hooks) {
               <div class="yatu-story-meta">
                 <h4>${esc(s.dish)} <small>${s.flag} ${esc(s.country)}</small></h4>
                 <span class="yatu-badge">${esc(s.tag)} · ${esc(s.year)}</span>
+                <div class="yatu-pron-line">🗣️ Say it: <strong>${esc(PRONUNCIATION_MAP[s.id] || s.dish)}</strong> <button type="button" class="yatu-say-chip" data-say="${esc(s.dish)}">🔊</button> <button type="button" class="yatu-say-chip" data-say-slow="${esc(s.dish)}">🐢 Slow</button></div>
               </div>
               <button type="button" class="yatu-btn yatu-btn-blue yatu-story-fly" data-fly="${s.placeId}">✈️ Visit!</button>
             </div>
@@ -775,6 +782,92 @@ export function openStoriesModal(backdrop, box, state, hooks) {
     });
     box.querySelectorAll('[data-fly]').forEach((b) => {
       b.onclick = () => hooks.onTravel(b.dataset.fly);
+    });
+    box.querySelectorAll('[data-say]').forEach((b) => {
+      b.onclick = () => sound.speak(b.dataset.say, false);
+    });
+    box.querySelectorAll('[data-say-slow]').forEach((b) => {
+      b.onclick = () => sound.speak(b.dataset.saySlow, true);
+    });
+  }
+  render();
+}
+
+/** 11. PRONUNCIATION GUIDE ("Say It!" — hear & practice all 34 world & alien foods!) */
+export function openPronounceModal(backdrop, box, hooks) {
+  let query = '';
+  const extraSpace = [
+    { id: 'ex-booger', dish: 'Booger Boba', flag: '👽', country: 'TRAPPIST-1e', emoji: '🧋', pron: 'BOO-ger BOH-bah' },
+    { id: 'ex-pelmeni', dish: 'Pelmeni', flag: '🇷🇺', country: 'Russia', emoji: '🥟', pron: 'pel-MEH-nee' },
+    { id: 'ex-varenyky', dish: 'Varenyky', flag: '🇺🇦', country: 'Ukraine / Russia', emoji: '🥟', pron: 'vah-reh-NIH-kih' },
+    { id: 'ex-onigiri', dish: 'Onigiri', flag: '🇯🇵', country: 'Japan', emoji: '🍙', pron: 'oh-nee-GEE-ree' },
+    { id: 'ex-trappist', dish: 'TRAPPIST-1e', flag: '🪐', country: 'Space!', emoji: '🚀', pron: 'TRAP-ist won-EE' },
+    { id: 'ex-ratatouille', dish: 'Ratatouille', flag: '🇫🇷', country: 'France', emoji: '🍲', pron: 'rah-tah-TOO-ee' },
+    { id: 'ex-gyoza', dish: 'Gyoza', flag: '🇯🇵', country: 'Japan', emoji: '🥟', pron: 'GYOH-zah' },
+    { id: 'ex-gnocchi', dish: 'Gnocchi', flag: '🇮🇹', country: 'Italy', emoji: '🥔', pron: 'NYOH-kee' },
+  ];
+  const items = [
+    ...FOOD_STORIES.map((s) => ({
+      id: s.id,
+      dish: s.dish,
+      flag: s.flag,
+      country: s.country,
+      emoji: s.emoji,
+      pron: PRONUNCIATION_MAP[s.id] || s.dish,
+    })),
+    ...extraSpace,
+  ];
+
+  function render() {
+    const q = query.trim().toLowerCase();
+    const list = items.filter((it) => !q || it.dish.toLowerCase().includes(q) || it.country.toLowerCase().includes(q) || it.pron.toLowerCase().includes(q));
+    box.innerHTML = `
+      <div class="yatu-modal-head">
+        <div>
+          <h3 class="yatu-modal-title">🗣️ Say It! Food Pronunciation Guide (${items.length} foods!)</h3>
+          <p class="yatu-mini-note">Tap <strong>🔊 Say It</strong> or <strong>🐢 Slow</strong> to hear every yummy food out loud — plus easy reading guides!</p>
+        </div>
+        <button type="button" class="yatu-close-btn" id="yatu-x">✕</button>
+      </div>
+      <input id="yatu-pron-search" class="yatu-input" type="search" placeholder="Search a food to pronounce (e.g. Khachapuri, Gnocchi, Bibimbap)..." value="${esc(query)}" />
+      <div class="yatu-pron-grid">
+        ${list.map((it) => `
+          <div class="yatu-pron-card">
+            <span class="yatu-pron-emoji">${it.emoji}</span>
+            <div class="yatu-pron-body">
+              <strong>${esc(it.dish)} <small>${it.flag}</small></strong>
+              <span class="yatu-pron-phonetic">“${esc(it.pron)}”</span>
+              <small class="yatu-mini-note">${esc(it.country)}</small>
+            </div>
+            <div class="yatu-pron-btns">
+              <button type="button" class="yatu-btn yatu-btn-blue yatu-say-mini" data-say="${esc(it.dish)}">🔊 Say It</button>
+              <button type="button" class="yatu-btn yatu-btn-teal yatu-say-mini" data-say-slow="${esc(it.dish)}">🐢 Slow</button>
+            </div>
+          </div>
+        `).join('') || '<p class="yatu-empty">No matching foods — try another word!</p>'}
+      </div>
+    `;
+    backdrop.hidden = false;
+    box.querySelector('#yatu-x').onclick = hooks.onClose;
+    const el = box.querySelector('#yatu-pron-search');
+    if (el) {
+      el.oninput = (e) => {
+        query = e.target.value;
+        const caret = e.target.selectionStart ?? query.length;
+        render();
+        const next = box.querySelector('#yatu-pron-search');
+        if (next) { next.focus(); next.setSelectionRange(caret, caret); }
+      };
+    }
+    box.querySelectorAll('[data-say]').forEach((b) => {
+      b.onclick = () => {
+        if (!sound.speak(b.dataset.say, false)) hooks.onToast('Voice speech is not available in this browser — read the phonetic guide!');
+      };
+    });
+    box.querySelectorAll('[data-say-slow]').forEach((b) => {
+      b.onclick = () => {
+        if (!sound.speak(b.dataset.saySlow, true)) hooks.onToast('Voice speech is not available in this browser — read the phonetic guide!');
+      };
     });
   }
   render();

@@ -381,6 +381,28 @@
 #yatu-app .yatu-story-text { margin: 2px 0; font-size: 0.8rem; line-height: 1.38; }
 #yatu-app .yatu-story-geo { margin: 0; font-size: 0.74rem; color: #36527a; background: #eef6ff; padding: 4px 8px; border-radius: 8px; }
 
+/* Say It! Pronunciation Guide */
+#yatu-app .yatu-dish-actions { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+#yatu-app .yatu-say-mini { font-size: 0.72rem; padding: 4px 8px; white-space: nowrap; }
+#yatu-app .yatu-pron-line { font-size: 0.74rem; margin-top: 3px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+#yatu-app .yatu-say-chip {
+  font-family: var(--font); font-size: 0.7rem; font-weight: 800;
+  border: 1.5px solid var(--ink); border-radius: 999px; background: #dff2ff;
+  padding: 1px 7px; cursor: pointer;
+}
+#yatu-app .yatu-pron-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px; max-height: 360px; overflow-y: auto; margin-top: 10px; padding: 2px;
+}
+#yatu-app .yatu-pron-card {
+  display: flex; flex-direction: column; gap: 5px;
+  background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; padding: 9px 11px;
+}
+#yatu-app .yatu-pron-emoji { font-size: 1.7rem; line-height: 1; }
+#yatu-app .yatu-pron-body { display: flex; flex-direction: column; gap: 1px; }
+#yatu-app .yatu-pron-phonetic { font-size: 0.86rem; font-weight: 900; color: var(--purple); }
+#yatu-app .yatu-pron-btns { display: flex; gap: 5px; margin-top: 2px; }
+
 /* Toasts */
 #yatu-app .yatu-toasts {
   position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);

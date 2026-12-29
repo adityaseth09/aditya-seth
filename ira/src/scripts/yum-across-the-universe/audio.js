@@ -138,6 +138,22 @@ class SoundEngine {
       offset += dur;
     });
   }
+
+  /** Speaks a food name out loud using browser Web Speech (kid-friendly normal or slow speed!). */
+  speak(text, slow = false) {
+    try {
+      if (!('speechSynthesis' in window)) return false;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(String(text || ''));
+      utter.rate = slow ? 0.68 : 0.95;
+      utter.pitch = 1.05;
+      utter.lang = 'en-US';
+      window.speechSynthesis.speak(utter);
+      return true;
+    } catch {
+      return false;
+    }
+  }
 }
 
 export const sound = new SoundEngine();
