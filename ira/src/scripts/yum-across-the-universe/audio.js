@@ -417,14 +417,14 @@ class SoundEngine {
     });
   }
 
-  /** Speaks a food name out loud using browser Web Speech (Ira stays spelled I-R-A on screen, spoken as "Era"!). */
+  /** Speaks a food name out loud using browser Web Speech (Ira stays spelled I-R-A on screen, spoken as "EE-rah"!). */
   speak(text, slow = false) {
     try {
       if (!('speechSynthesis' in window)) return false;
       window.speechSynthesis.cancel();
       const spoken = String(text || '')
-        .replace(/\bIra's\b/gi, "Era's")
-        .replace(/\bIra\b/gi, 'Era')
+        .replace(/\bIra's\b/gi, "Eera's")
+        .replace(/\bIra\b/gi, 'Eera')
         .replace(/\bTRAPPIST-1e\b/gi, 'Trappist one E');
       const utter = new SpeechSynthesisUtterance(spoken);
       utter.rate = slow ? 0.68 : 0.95;

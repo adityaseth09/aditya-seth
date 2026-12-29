@@ -21,7 +21,7 @@ const activeChar = (s, id) => s.players?.p1?.characterId === id || (s.mode === 2
 export const STICKERS = [
   // --- CHAPTER 1: CREW (10) ---
   { id: 'crew-first', ch: 'crew', emoji: '🎉', name: 'Kitchen Open!', desc: 'Started Yum Across the Universe!', check: () => true },
-  { id: 'crew-ira', ch: 'crew', emoji: '⭐', name: 'Chef Ira (Era!)', desc: 'Played as Ira (spelled I-R-A!)', check: (s) => activeChar(s, 'ira') },
+  { id: 'crew-ira', ch: 'crew', emoji: '⭐', name: 'Chef Ira (EE-rah!)', desc: 'Played as Ira (spelled I-R-A!)', check: (s) => activeChar(s, 'ira') },
   { id: 'crew-myrah', ch: 'crew', emoji: '🎀', name: 'Myrah Two Pigtails', desc: 'Played as Myrah (M-Y-R-A-H)!', check: (s) => activeChar(s, 'myrah') },
   { id: 'crew-kritu', ch: 'crew', emoji: '🐬', name: 'Kritu One Pigtail', desc: 'Played as Kritu (K-R-I-T-U)!', check: (s) => activeChar(s, 'kritu') },
   { id: 'crew-martina', ch: 'crew', emoji: '👓', name: 'Martina Big Braid', desc: 'Played as Martina with blue glasses!', check: (s) => activeChar(s, 'martina') },
