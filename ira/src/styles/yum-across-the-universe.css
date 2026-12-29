@@ -359,6 +359,28 @@
 }
 #yatu-app .yatu-passport-stamp small { display: block; font-size: 0.72rem; opacity: 0.8; }
 
+/* Food Stories & Geography Book */
+#yatu-app .yatu-story-inline {
+  background: #fff7e0; border: 2px dashed var(--orange); border-radius: 12px;
+  padding: 8px 11px; margin-bottom: 10px; font-size: 0.82rem; line-height: 1.35;
+}
+#yatu-app .yatu-story-list {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 9px; max-height: 350px; overflow-y: auto; padding: 2px;
+}
+#yatu-app .yatu-story-card {
+  background: #fff; border: 2.5px solid var(--ink); border-radius: 14px;
+  padding: 10px 12px; display: flex; flex-direction: column; gap: 5px;
+}
+#yatu-app .yatu-story-head { display: flex; align-items: flex-start; gap: 8px; }
+#yatu-app .yatu-story-emoji { font-size: 1.9rem; line-height: 1; }
+#yatu-app .yatu-story-meta { flex: 1; min-width: 0; }
+#yatu-app .yatu-story-meta h4 { margin: 0; font-size: 0.96rem; font-weight: 900; }
+#yatu-app .yatu-story-meta small { font-weight: 700; opacity: 0.75; }
+#yatu-app .yatu-story-fly { font-size: 0.72rem; padding: 4px 8px; white-space: nowrap; }
+#yatu-app .yatu-story-text { margin: 2px 0; font-size: 0.8rem; line-height: 1.38; }
+#yatu-app .yatu-story-geo { margin: 0; font-size: 0.74rem; color: #36527a; background: #eef6ff; padding: 4px 8px; border-radius: 8px; }
+
 /* Toasts */
 #yatu-app .yatu-toasts {
   position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);

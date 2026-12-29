@@ -19,6 +19,7 @@ import {
   openPassportModal,
   openSettingsModal,
   openShopModal,
+  openStoriesModal,
   openTasteTestModal,
 } from './render/modals.js';
 
@@ -190,6 +191,7 @@ function init() {
 
   const modalHooks = {
     onClose: closeModal,
+    onTravel: travelTo,
     onSetDiet: setDietMode,
     onCookDish: cookDish,
     onUnlockDish: unlockDish,
@@ -350,6 +352,7 @@ function init() {
   document.getElementById('yatu-btn-taste').onclick = () => { sound.unlock(); sound.click(); modalOpen = true; openTasteTestModal(backdrop, modalBox, state, modalHooks); };
   document.getElementById('yatu-btn-bday').onclick = () => { sound.unlock(); sound.birthday(); modalOpen = true; openBirthdayModal(backdrop, modalBox, state, modalHooks); };
   document.getElementById('yatu-btn-shop').onclick = () => { sound.unlock(); sound.click(); modalOpen = true; openShopModal(backdrop, modalBox, state, modalHooks, 'outfits'); };
+  document.getElementById('yatu-btn-stories').onclick = () => { sound.unlock(); sound.click(); modalOpen = true; openStoriesModal(backdrop, modalBox, state, modalHooks); };
   document.getElementById('yatu-btn-passport').onclick = () => { sound.unlock(); sound.click(); modalOpen = true; openPassportModal(backdrop, modalBox, state, closeModal); };
   document.getElementById('yatu-btn-postcard').onclick = () => { sound.click(); exportPostcard(state); toast('📸 Saved your Yum Postcard PNG!', 'purple'); };
   document.getElementById('yatu-btn-settings').onclick = () => { sound.click(); modalOpen = true; openSettingsModal(backdrop, modalBox, state, modalHooks); };
@@ -429,6 +432,7 @@ function init() {
       if (name === 'taste') openTasteTestModal(backdrop, modalBox, state, modalHooks);
       if (name === 'birthday') openBirthdayModal(backdrop, modalBox, state, modalHooks);
       if (name === 'shop') openShopModal(backdrop, modalBox, state, modalHooks, 'outfits');
+      if (name === 'stories') openStoriesModal(backdrop, modalBox, state, modalHooks);
       if (name === 'passport') openPassportModal(backdrop, modalBox, state, closeModal);
     },
   };

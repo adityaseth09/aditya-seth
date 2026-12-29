@@ -18,6 +18,7 @@ import {
   resolveDishForDiet,
 } from '../data/recipes.js';
 import { BASE_CUSTOM_SLOTS, MAX_CUSTOM_SLOTS, OUTFITS, TRUCK_DECOR, getNextSlotCost } from '../data/shop.js';
+import { FOOD_STORIES, TOTAL_STORIES } from '../data/stories.js';
 import { exportSaveCode, importSaveCode, makeId } from '../state/save.js';
 import { sound } from '../audio.js';
 import { drawAlien, drawCharacter, drawRocketTruck } from './sprites.js';
@@ -139,6 +140,12 @@ export function openMenuModal(backdrop, box, state, hooks) {
         ${dietButtonsHtml(state.dietMode)}
         <button type="button" class="yatu-btn yatu-btn-pink" id="yatu-open-custom">✨ + Make Custom Recipe</button>
       </div>
+      ${FOOD_STORIES.filter((s) => s.placeId === place.id).slice(0, 1).map((s) => `
+        <div class="yatu-story-inline">
+          <strong>📖 ${esc(s.dish)} Story (${esc(s.year)}):</strong> ${esc(s.story)}
+          <div class="yatu-mini-note">🗺️ Geography: ${esc(s.geoClue)}</div>
+        </div>
+      `).join('')}
       <div class="yatu-dish-grid">
         ${dishes.map((dish) => {
           const resolved = resolveDishForDiet(dish, state.dietMode);
@@ -700,4 +707,75 @@ export function openSettingsModal(backdrop, box, state, hooks) {
   box.querySelector('#yatu-reset').onclick = () => {
     if (confirm('Start a brand-new Yum Across the Universe! save?')) hooks.onReset();
   };
+}
+
+/** 10. FOOD STORIES & GEOGRAPHY BOOK (26 real origin stories & naming legends!) */
+export function openStoriesModal(backdrop, box, state, hooks) {
+  let continent = 'All';
+  let query = '';
+  const regions = ['All', 'Asia', 'Europe', 'Africa', 'Americas', 'Oceania'];
+
+  function render() {
+    const q = query.trim().toLowerCase();
+    const list = FOOD_STORIES.filter((s) => {
+      if (continent !== 'All' && s.continent !== continent) return false;
+      if (!q) return true;
+      return (
+        s.dish.toLowerCase().includes(q) ||
+        s.country.toLowerCase().includes(q) ||
+        s.story.toLowerCase().includes(q) ||
+        s.geoClue.toLowerCase().includes(q)
+      );
+    });
+    box.innerHTML = `
+      <div class="yatu-modal-head">
+        <div>
+          <h3 class="yatu-modal-title">📖 Food Stories &amp; Geography (${TOTAL_STORIES} legends!)</h3>
+          <p class="yatu-mini-note">How dishes like Pizza Margherita, Sandwich, Nachos, Pavlova &amp; Blini got their names — plus where they live on Earth!</p>
+        </div>
+        <button type="button" class="yatu-close-btn" id="yatu-x">✕</button>
+      </div>
+      <div class="yatu-atlas-controls">
+        <input id="yatu-story-search" class="yatu-input" type="search" placeholder="Search a food story (e.g. Margherita, Sandwich, Russia, cookie)..." value="${esc(query)}" />
+        <div class="yatu-chip-row">
+          ${regions.map((r) => `<button type="button" class="yatu-chip ${continent === r ? 'active' : ''}" data-reg="${r}">${r}</button>`).join('')}
+        </div>
+      </div>
+      <div class="yatu-story-list">
+        ${list.map((s) => `
+          <article class="yatu-story-card">
+            <div class="yatu-story-head">
+              <span class="yatu-story-emoji">${s.emoji}</span>
+              <div class="yatu-story-meta">
+                <h4>${esc(s.dish)} <small>${s.flag} ${esc(s.country)}</small></h4>
+                <span class="yatu-badge">${esc(s.tag)} · ${esc(s.year)}</span>
+              </div>
+              <button type="button" class="yatu-btn yatu-btn-blue yatu-story-fly" data-fly="${s.placeId}">✈️ Visit!</button>
+            </div>
+            <p class="yatu-story-text">${esc(s.story)}</p>
+            <p class="yatu-story-geo">🗺️ <strong>Geography (${esc(s.continent)}):</strong> ${esc(s.geoClue)}</p>
+          </article>
+        `).join('') || '<p class="yatu-empty">No stories matched — try another search!</p>'}
+      </div>
+    `;
+    backdrop.hidden = false;
+    box.querySelector('#yatu-x').onclick = hooks.onClose;
+    const sEl = box.querySelector('#yatu-story-search');
+    if (sEl) {
+      sEl.oninput = (e) => {
+        query = e.target.value;
+        const caret = e.target.selectionStart ?? query.length;
+        render();
+        const next = box.querySelector('#yatu-story-search');
+        if (next) { next.focus(); next.setSelectionRange(caret, caret); }
+      };
+    }
+    box.querySelectorAll('[data-reg]').forEach((b) => {
+      b.onclick = () => { sound.click(); continent = b.dataset.reg; render(); };
+    });
+    box.querySelectorAll('[data-fly]').forEach((b) => {
+      b.onclick = () => hooks.onTravel(b.dataset.fly);
+    });
+  }
+  render();
 }

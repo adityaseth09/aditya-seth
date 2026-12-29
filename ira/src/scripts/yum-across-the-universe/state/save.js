@@ -34,6 +34,7 @@ export function createInitialState() {
       'in-curry',
       'it-pizza',
       'mx-tacos',
+      'ru-blini',
       'moon-mac',
       'alien-eyeball-goulash',
       'alien-booger-boba',
