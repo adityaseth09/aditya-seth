@@ -19,6 +19,7 @@ import {
 } from '../data/recipes.js';
 import { BASE_CUSTOM_SLOTS, MAX_CUSTOM_SLOTS, OUTFITS, TRUCK_DECOR, getNextSlotCost } from '../data/shop.js';
 import { FOOD_STORIES, PRONUNCIATION_MAP, TOTAL_STORIES } from '../data/stories.js';
+import { STICKER_CHAPTERS, STICKERS, TOTAL_STICKERS } from '../data/stickers.js';
 import { exportSaveCode, importSaveCode, makeId } from '../state/save.js';
 import { sound } from '../audio.js';
 import { drawAlien, drawCharacter, drawRocketTruck } from './sprites.js';
@@ -902,6 +903,56 @@ export function openPronounceModal(backdrop, box, hooks) {
       b.onclick = () => {
         if (!sound.speak(b.dataset.saySlow, true)) hooks.onToast('Voice speech is not available in this browser — read the phonetic guide!');
       };
+    });
+  }
+  render();
+}
+
+/** 12. 80-STICKER PROGRESS BOOK ("Shows everything you have done!") */
+export function openStickersModal(backdrop, box, state, onClose) {
+  let chapter = 'all';
+  const earnedSet = new Set(state.stickers || []);
+
+  function render() {
+    const list = STICKERS.filter((st) => chapter === 'all' || st.ch === chapter);
+    const earnedCount = STICKERS.filter((st) => earnedSet.has(st.id)).length;
+    const pct = Math.round((earnedCount / TOTAL_STICKERS) * 100);
+    box.innerHTML = `
+      <div class="yatu-modal-head">
+        <div>
+          <h3 class="yatu-modal-title">🌟 My Sticker Book (${earnedCount} / ${TOTAL_STICKERS} unlocked!)</h3>
+          <p class="yatu-mini-note">Every country, planet, dish, birthday, outfit, story &amp; swap earns a sticker!</p>
+        </div>
+        <button type="button" class="yatu-close-btn" id="yatu-x">✕</button>
+      </div>
+      <div class="yatu-sticker-progress" aria-label="Sticker progress">
+        <div class="yatu-sticker-fill" style="width:${pct}%"></div>
+        <span>${pct}% complete!</span>
+      </div>
+      <div class="yatu-chip-row">
+        ${STICKER_CHAPTERS.map((c) => {
+          const chItems = STICKERS.filter((st) => c.id === 'all' || st.ch === c.id);
+          const chGot = chItems.filter((st) => earnedSet.has(st.id)).length;
+          return `<button type="button" class="yatu-chip ${chapter === c.id ? 'active' : ''}" data-ch="${c.id}">${c.emoji} ${esc(c.label)} (${chGot}/${chItems.length})</button>`;
+        }).join('')}
+      </div>
+      <div class="yatu-sticker-grid">
+        ${list.map((st) => {
+          const got = earnedSet.has(st.id);
+          return `
+            <div class="yatu-sticker-card ${got ? 'unlocked' : 'locked'}">
+              <span class="yatu-sticker-icon">${got ? st.emoji : '🔒'}</span>
+              <strong>${esc(st.name)}</strong>
+              <small>${esc(st.desc)}</small>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+    backdrop.hidden = false;
+    box.querySelector('#yatu-x').onclick = onClose;
+    box.querySelectorAll('[data-ch]').forEach((b) => {
+      b.onclick = () => { sound.click(); chapter = b.dataset.ch; render(); };
     });
   }
   render();

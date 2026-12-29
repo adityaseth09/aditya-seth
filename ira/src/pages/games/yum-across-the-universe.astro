@@ -38,6 +38,7 @@ const jsonLd = buildGamePageJsonLd(game, Astro.site ?? SITE_URL);
             <button id="yatu-btn-shop" class="yatu-hud-btn yatu-btn-teal">🛍️ Shop</button>
             <button id="yatu-btn-stories" class="yatu-hud-btn yatu-btn-purple" title="34 Food Stories & Geography">📖 Stories</button>
             <button id="yatu-btn-say" class="yatu-hud-btn yatu-btn-blue" title="Say It! Food Pronunciation Guide">🗣️ Say It!</button>
+            <button id="yatu-btn-stickers" class="yatu-hud-btn yatu-btn-green" title="80-Sticker Book — shows what you have done!">🌟 <span id="yatu-sticker-count">0/80</span></button>
             <button id="yatu-btn-passport" class="yatu-hud-btn" title="Passport Sticker Book">📘 <span id="yatu-passport-count">3</span></button>
             <button id="yatu-btn-postcard" class="yatu-hud-btn" title="Save Dish Postcard PNG">📸</button>
             <button id="yatu-btn-settings" class="yatu-hud-btn" title="Settings & Save Code">⚙️</button>
@@ -49,7 +50,65 @@ const jsonLd = buildGamePageJsonLd(game, Astro.site ?? SITE_URL);
 
       <div id="yatu-toasts" class="yatu-toasts" aria-live="polite"></div>
 
-      <div id="yatu-start-overlay" class="yatu-start-overlay">
+      <!-- Animated Intro Splash ("YUM!!" / "...ACROSS THE UNIVERSE!") -->
+      <div id="yatu-intro-splash" class="yatu-intro-splash" role="button" tabindex="0" aria-label="Intro animation: tap to skip to game">
+        <div class="yatu-intro-stage">
+          <div class="yatu-intro-stars" aria-hidden="true">✨ ⭐ 🌟 💫 ✨</div>
+          <div class="yatu-intro-cast">
+            <!-- Original caped mystery hero (not copyrighted art) holding a giant wooden spoon! -->
+            <div class="yatu-intro-hero">
+              <div class="yatu-intro-bubble yatu-bubble-hero">“YUM!!”</div>
+              <svg viewBox="0 0 120 130" width="120" height="130" aria-label="Caped mystery chef hero">
+                <g stroke="#1b1824" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+                  <!-- Billowing cape -->
+                  <path d="M40 58 Q8 82 14 118 L58 106 L86 118 Q98 84 78 58 Z" fill="#2d2647"/>
+                  <!-- Body -->
+                  <rect x="40" y="60" width="40" height="44" rx="12" fill="#3c3556"/>
+                  <ellipse cx="60" cy="78" rx="13" ry="7" fill="#f6d453"/>
+                  <text x="60" y="82" text-anchor="middle" font-size="10" font-weight="900" fill="#1b1824" stroke="none">Y</text>
+                  <!-- Head & pointy mask ears -->
+                  <path d="M36 28 L34 6 L50 22 L70 22 L86 6 L84 28 Q88 54 60 58 Q32 54 36 28 Z" fill="#2f2a42"/>
+                  <!-- Chin smile -->
+                  <path d="M44 46 Q60 57 76 46 Q74 56 60 57 Q46 56 44 46 Z" fill="#f6d2b6"/>
+                  <path d="M51 50 Q60 55 69 50" fill="none" stroke="#1b1824" stroke-width="2.4"/>
+                  <!-- Glowing white hero eyes -->
+                  <polygon points="44,34 55,37 46,41" fill="#fffdf8" stroke="none"/>
+                  <polygon points="76,34 65,37 74,41" fill="#fffdf8" stroke="none"/>
+                  <!-- Giant wooden spoon! -->
+                  <path d="M84 90 L106 42" stroke="#c78c52" stroke-width="6"/>
+                  <ellipse cx="109" cy="36" rx="9" ry="12" fill="#e6b078"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Classic green-headed TRAPPIST-1e alien (white suit, no helmet bowl!) -->
+            <div class="yatu-intro-alien">
+              <div class="yatu-intro-bubble yatu-bubble-alien">“...ACROSS THE UNIVERSE!!”</div>
+              <svg viewBox="0 0 120 130" width="120" height="130" aria-label="TRAPPIST-1e green-headed alien">
+                <g stroke="#2f2d38" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+                  <!-- White suit -->
+                  <rect x="38" y="70" width="44" height="44" rx="14" fill="#f4f7fa"/>
+                  <circle cx="60" cy="88" r="7" fill="#58d68d"/>
+                  <rect x="24" y="64" width="14" height="30" rx="7" fill="#f4f7fa" transform="rotate(-18 31 79)"/>
+                  <rect x="82" y="60" width="14" height="30" rx="7" fill="#f4f7fa" transform="rotate(24 89 75)"/>
+                  <!-- Green head -->
+                  <ellipse cx="60" cy="40" rx="28" ry="31" fill="#73de7b"/>
+                  <!-- Big black oval eyes -->
+                  <ellipse cx="48" cy="39" rx="8.5" ry="12.5" fill="#15141c" transform="rotate(10 48 39)"/>
+                  <ellipse cx="72" cy="39" rx="8.5" ry="12.5" fill="#15141c" transform="rotate(-10 72 39)"/>
+                  <circle cx="45" cy="34" r="2.8" fill="#fff" stroke="none"/>
+                  <circle cx="69" cy="34" r="2.8" fill="#fff" stroke="none"/>
+                  <!-- Big excited smile -->
+                  <path d="M49 54 Q60 64 71 54 Z" fill="#ff6b8b"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <p class="yatu-intro-skip">Tap anywhere (or press Space) to start! ✨</p>
+        </div>
+      </div>
+
+      <div id="yatu-start-overlay" class="yatu-start-overlay" hidden>
         <div class="yatu-start-card">
           <p class="yatu-eyebrow">🚀 EARTH &amp; SPACE FOOD TRUCK ADVENTURE · DESIGNED BY IRA (AGE 8)</p>
           <h2 class="yatu-start-title">Pick your kitchen crew!</h2>

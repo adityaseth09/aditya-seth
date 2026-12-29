@@ -5,6 +5,7 @@ import { CHARACTERS, CHARACTER_MAP } from './data/characters.js';
 import { PLACE_MAP } from './data/places.js';
 import { resolveDishForDiet } from './data/recipes.js';
 import { DECOR_MAP, OUTFIT_MAP, getNextSlotCost } from './data/shop.js';
+import { TOTAL_STICKERS, syncStickers } from './data/stickers.js';
 import { createInitialState, loadState, saveState } from './state/save.js';
 import { sound } from './audio.js';
 import { WorldScene } from './render/scene.js';
@@ -20,6 +21,7 @@ import {
   openPronounceModal,
   openSettingsModal,
   openShopModal,
+  openStickersModal,
   openStoriesModal,
   openTasteTestModal,
 } from './render/modals.js';
@@ -35,6 +37,7 @@ function init() {
   const canvas = document.getElementById('yatu-canvas');
   const scene = new WorldScene(canvas);
   const startOverlay = document.getElementById('yatu-start-overlay');
+  const introSplash = document.getElementById('yatu-intro-splash');
   const charPicker = document.getElementById('yatu-char-picker');
   const backdrop = document.getElementById('yatu-modal-backdrop');
   const modalBox = document.getElementById('yatu-modal-content');
@@ -71,11 +74,22 @@ function init() {
     modalBox.innerHTML = '';
   }
 
+  function checkNewStickers() {
+    const earned = syncStickers(state);
+    if (earned.length) {
+      saveState(state);
+      earned.slice(0, 2).forEach((st) => toast(`🌟 New Sticker: ${st.emoji} ${st.name}!`, 'purple'));
+    }
+  }
+
   function syncHud() {
+    checkNewStickers();
     const place = PLACE_MAP[state.currentPlaceId] || PLACE_MAP.jp;
     document.getElementById('yatu-place-pill').textContent = `${place.flag} ${place.shortName || place.name}`;
     document.getElementById('yatu-coins').textContent = `🪙 ${state.coins}`;
     document.getElementById('yatu-passport-count').textContent = `${state.visitedPlaces.length}`;
+    const stEl = document.getElementById('yatu-sticker-count');
+    if (stEl) stEl.textContent = `${(state.stickers || []).length}/${TOTAL_STICKERS}`;
 
     document.querySelectorAll('[data-hud-diet]').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.hudDiet === state.dietMode);
@@ -93,6 +107,9 @@ function init() {
 
   function setDietMode(mode) {
     state.dietMode = mode;
+    if ((mode === 'no-meat' || mode === 'no-veg') && !state.dietSwapsUsed.includes(mode)) {
+      state.dietSwapsUsed.push(mode);
+    }
     saveState(state);
     sound.swap();
     syncHud();
@@ -334,6 +351,33 @@ function init() {
   }
   renderPicker();
 
+  // Animated "YUM!!" / "...ACROSS THE UNIVERSE!!" intro splash!
+  let introDone = false;
+  function dismissIntro() {
+    if (introDone) return;
+    introDone = true;
+    sound.unlock();
+    sound.alienCheer();
+    if (introSplash) {
+      introSplash.classList.add('fade-out');
+      setTimeout(() => {
+        introSplash.hidden = true;
+        startOverlay.hidden = false;
+      }, 360);
+    } else {
+      startOverlay.hidden = false;
+    }
+  }
+  if (introSplash) {
+    introSplash.addEventListener('click', dismissIntro);
+    introSplash.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); dismissIntro(); }
+    });
+    setTimeout(dismissIntro, 3800);
+  } else {
+    startOverlay.hidden = false;
+  }
+
   function startGame(mode) {
     sound.unlock();
     sound.click();
@@ -359,10 +403,11 @@ function init() {
   document.getElementById('yatu-btn-taste').onclick = () => { sound.unlock(); sound.click(); modalOpen = true; openTasteTestModal(backdrop, modalBox, state, modalHooks); };
   document.getElementById('yatu-btn-bday').onclick = () => { sound.unlock(); sound.birthday(); modalOpen = true; openBirthdayModal(backdrop, modalBox, state, modalHooks); };
   document.getElementById('yatu-btn-shop').onclick = () => { sound.unlock(); sound.click(); modalOpen = true; openShopModal(backdrop, modalBox, state, modalHooks, 'outfits'); };
-  document.getElementById('yatu-btn-stories').onclick = () => { sound.unlock(); sound.click(); modalOpen = true; openStoriesModal(backdrop, modalBox, state, modalHooks); };
-  document.getElementById('yatu-btn-say').onclick = () => { sound.unlock(); sound.click(); modalOpen = true; openPronounceModal(backdrop, modalBox, modalHooks); };
+  document.getElementById('yatu-btn-stories').onclick = () => { sound.unlock(); sound.click(); state.openedStories = true; modalOpen = true; syncHud(); openStoriesModal(backdrop, modalBox, state, modalHooks); };
+  document.getElementById('yatu-btn-say').onclick = () => { sound.unlock(); sound.click(); state.openedSayIt = true; modalOpen = true; syncHud(); openPronounceModal(backdrop, modalBox, modalHooks); };
+  document.getElementById('yatu-btn-stickers').onclick = () => { sound.unlock(); sound.click(); modalOpen = true; syncHud(); openStickersModal(backdrop, modalBox, state, closeModal); };
   document.getElementById('yatu-btn-passport').onclick = () => { sound.unlock(); sound.click(); modalOpen = true; openPassportModal(backdrop, modalBox, state, closeModal); };
-  document.getElementById('yatu-btn-postcard').onclick = () => { sound.click(); exportPostcard(state); toast('📸 Saved your Yum Postcard PNG!', 'purple'); };
+  document.getElementById('yatu-btn-postcard').onclick = () => { sound.click(); exportPostcard(state); state.postcardsSaved = (state.postcardsSaved || 0) + 1; syncHud(); toast('📸 Saved your Yum Postcard PNG!', 'purple'); };
   document.getElementById('yatu-btn-settings').onclick = () => { sound.click(); modalOpen = true; openSettingsModal(backdrop, modalBox, state, modalHooks); };
   document.getElementById('yatu-btn-music').onclick = () => {
     sound.unlock();
@@ -370,6 +415,7 @@ function init() {
     const idx = order.indexOf(state.musicStyle);
     const next = order[(idx + 1) % order.length];
     state.musicStyle = next;
+    state.switchedMusic = true;
     state.muted = false;
     sound.setMuted(false);
     sound.setMusicStyle(next);
@@ -456,6 +502,7 @@ function init() {
       if (name === 'shop') openShopModal(backdrop, modalBox, state, modalHooks, 'outfits');
       if (name === 'stories') openStoriesModal(backdrop, modalBox, state, modalHooks);
       if (name === 'say') openPronounceModal(backdrop, modalBox, modalHooks);
+      if (name === 'stickers') openStickersModal(backdrop, modalBox, state, closeModal);
       if (name === 'passport') openPassportModal(backdrop, modalBox, state, closeModal);
     },
   };

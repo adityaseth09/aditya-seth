@@ -68,6 +68,12 @@ export function createInitialState() {
     birthdaysCelebrated: 0,
     birthdayHistory: [], // { placeId, who, dessert, message, ts }
     roboSneezes: 0,
+    stickers: ['crew-first', 'earth-jp', 'space-moon', 'space-trappist', 'kit-c1', 'sty-decor1'],
+    dietSwapsUsed: [],
+    openedStories: false,
+    openedSayIt: false,
+    switchedMusic: false,
+    postcardsSaved: 0,
     muted: false,
     musicStyle: 'bubbly', // 'bubbly' | 'cozy' | 'sleepy' | 'space' | 'off'
     savedAt: Date.now(),
@@ -121,6 +127,12 @@ export function sanitizeState(raw) {
   s.birthdaysCelebrated = Number.isFinite(raw.birthdaysCelebrated) ? Math.max(0, Math.floor(raw.birthdaysCelebrated)) : 0;
   s.birthdayHistory = Array.isArray(raw.birthdayHistory) ? raw.birthdayHistory.slice(0, 40) : [];
   s.roboSneezes = Number.isFinite(raw.roboSneezes) ? Math.max(0, Math.floor(raw.roboSneezes)) : 0;
+  s.stickers = Array.isArray(raw.stickers) ? [...new Set(raw.stickers)] : base.stickers;
+  s.dietSwapsUsed = Array.isArray(raw.dietSwapsUsed) ? [...new Set(raw.dietSwapsUsed)] : [];
+  s.openedStories = Boolean(raw.openedStories);
+  s.openedSayIt = Boolean(raw.openedSayIt);
+  s.switchedMusic = Boolean(raw.switchedMusic);
+  s.postcardsSaved = Number.isFinite(raw.postcardsSaved) ? Math.max(0, Math.floor(raw.postcardsSaved)) : 0;
   s.muted = Boolean(raw.muted);
   s.musicStyle = ['bubbly', 'cozy', 'sleepy', 'space', 'off'].includes(raw.musicStyle) ? raw.musicStyle : 'bubbly';
   return s;
