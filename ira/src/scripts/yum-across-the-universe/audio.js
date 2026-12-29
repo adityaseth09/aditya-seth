@@ -258,31 +258,38 @@ class SoundEngine {
 
       if (this.ctx.state === 'running') {
         if (style === 'bubbly') {
-          // Bouncy marimba kitchen pop + maj7 chord pads + bubble pops + light shaker!
-          delayMs = 195;
+          // Super rich bubbly kitchen pop — marimba + maj7 shimmer arpeggio + sparkly bubble pops + crisp shaker!
+          delayMs = 190;
           const idx = this.stepIdx % BUBBLY_MELODY.length;
           const m = BUBBLY_MELODY[idx];
           const b = BUBBLY_BASS[idx];
+          const ch = BUBBLY_CHORDS[Math.floor(idx / 8) % BUBBLY_CHORDS.length];
 
           if (idx % 8 === 0) {
-            const ch = BUBBLY_CHORDS[(idx / 8) % BUBBLY_CHORDS.length];
-            ch.forEach((cn) => this._note(HZ[cn], 1.5, 'sine', 0.042, this.musicBus, now, 0.08));
+            ch.forEach((cn, i) => this._note(HZ[cn], 1.6, 'sine', 0.044, this.musicBus, now + i * 0.025, 0.07));
+          }
+          // Light dancing background arpeggio chime on off-beats!
+          if (idx % 2 === 1) {
+            const arp = ch[(idx >> 1) % ch.length];
+            this._note(HZ[arp] * 2, 0.16, 'sine', 0.028, this.musicBus, now, 0.008);
           }
           if (b && HZ[b]) {
-            this._sweep(HZ[b] * 0.96, HZ[b], 0.19, 0.16, 'triangle', this.musicBus, now);
+            this._sweep(HZ[b] * 0.94, HZ[b] * 1.02, 0.19, 0.17, 'triangle', this.musicBus, now);
           }
           if (m === 'POP') {
-            this._sweep(540, 1180, 0.09, 0.09, 'sine', this.musicBus, now);
-            this._sweep(760, 1480, 0.08, 0.06, 'sine', this.musicBus, now + 0.06);
+            this._sweep(480, 1240, 0.085, 0.095, 'sine', this.musicBus, now);
+            this._sweep(760, 1620, 0.075, 0.065, 'sine', this.musicBus, now + 0.055);
           } else if (m === 'CHIME') {
-            this._note(HZ.G5, 0.35, 'sine', 0.1, this.musicBus, now);
-            this._note(HZ.C6, 0.45, 'triangle', 0.08, this.musicBus, now + 0.06);
+            this._note(HZ.E5, 0.28, 'sine', 0.09, this.musicBus, now);
+            this._note(HZ.G5, 0.34, 'sine', 0.1, this.musicBus, now + 0.05);
+            this._note(HZ.C6, 0.52, 'triangle', 0.085, this.musicBus, now + 0.1);
           } else if (m && HZ[m]) {
-            // Warm marimba bell = fundamental + soft octave shimmer
-            this._note(HZ[m], 0.24, 'triangle', 0.16, this.musicBus, now, 0.008);
-            this._note(HZ[m] * 2, 0.1, 'sine', 0.038, this.musicBus, now, 0.005);
+            // Warm wooden marimba bell = fundamental + soft octave + tiny attack click
+            this._note(HZ[m], 0.26, 'triangle', 0.165, this.musicBus, now, 0.006);
+            this._note(HZ[m] * 2, 0.11, 'sine', 0.042, this.musicBus, now, 0.004);
+            this._note(HZ[m] * 3, 0.045, 'sine', 0.015, this.musicBus, now, 0.002);
           }
-          if (idx % 2 === 1) this._shaker(idx % 4 === 1 ? 0.04 : 0.065, now);
+          if (idx % 2 === 1) this._shaker(idx % 4 === 1 ? 0.036 : 0.058, now);
         } else if (style === 'cozy') {
           // Twinkling celesta music-box + warm drifting café pads + soft bass pulse
           delayMs = 315;
@@ -301,17 +308,21 @@ class SoundEngine {
             this._note(HZ[ch[2]] * 2, 0.32, 'sine', 0.025, this.musicBus, now, 0.015);
           }
         } else if (style === 'sleepy') {
-          // Dreamy starlight lullaby — slow harp-like rolled chords & velvety soft melody
-          delayMs = 460;
+          // Dreamy starlight lullaby — rolled harp chords, warm velvet bass hum & twinkling celesta overtones
+          delayMs = 450;
           const idx = this.stepIdx % SLEEPY_MELODY.length;
           const m = SLEEPY_MELODY[idx];
+          const ch = SLEEPY_CHORDS[Math.floor(idx / 8) % SLEEPY_CHORDS.length];
           if (idx % 8 === 0) {
-            const ch = SLEEPY_CHORDS[(idx / 8) % SLEEPY_CHORDS.length];
-            ch.forEach((cn, i) => this._note(HZ[cn], 3.4, 'sine', 0.046, this.musicBus, now + i * 0.16, 0.22));
+            ch.forEach((cn, i) => this._note(HZ[cn], 3.8, 'sine', 0.05, this.musicBus, now + i * 0.18, 0.24));
+            // Gentle deep warm lullaby root note
+            this._note(HZ[ch[0]] * 0.5, 3.6, 'sine', 0.06, this.musicBus, now, 0.32);
+          } else if (idx % 4 === 0) {
+            this._note(HZ[ch[1]] * 2, 1.4, 'sine', 0.032, this.musicBus, now, 0.12);
           }
           if (m && HZ[m]) {
-            this._note(HZ[m], 1.15, 'sine', 0.12, this.musicBus, now, 0.03);
-            this._note(HZ[m] * 2, 0.55, 'sine', 0.022, this.musicBus, now, 0.03);
+            this._note(HZ[m], 1.25, 'sine', 0.125, this.musicBus, now, 0.035);
+            this._note(HZ[m] * 2, 0.65, 'triangle', 0.024, this.musicBus, now + 0.03, 0.04);
           }
         } else if (style === 'space') {
           // Goofy Silly Space groove from Ira's Planet Odyssey Explorers!

@@ -13,6 +13,7 @@ export interface CharacterDef {
   kind: CharKind;
   hair: string;
   clothes: string;
+  skin?: string;
 }
 
 export const CHARACTERS: CharacterDef[] = [
@@ -26,8 +27,8 @@ export const CHARACTERS: CharacterDef[] = [
 /** Ira's friends — revealed when you click Expand inside the Crew modal (and starring in Yum Across the Universe!). */
 export const IRA_FRIENDS: CharacterDef[] = [
   { id: "myrah", name: "Myrah", kind: "myrah", hair: "#2b1f1a", clothes: "#9a6fd0" },
-  { id: "martina", name: "Martina", kind: "martina", hair: "#5c3924", clothes: "#2fb0a7" },
-  { id: "kritu", name: "Kritu", kind: "kritu", hair: "#261b18", clothes: "#eb8b3e" },
+  { id: "martina", name: "Martina", kind: "martina", hair: "#a8844c", clothes: "#2fb0a7" },
+  { id: "kritu", name: "Kritu", kind: "kritu", hair: "#261b18", clothes: "#eb8b3e", skin: "#cf9768" },
 ];
 
 /** Helper to look up a character by ID (maps legacy "whiskers" to "stella"). */
@@ -245,7 +246,7 @@ export function drawCharacter(
     // rectangular robot mouth
     sketchRect(ctx, headCx - 4.5 * s, headCy + 2.2 * s, 9 * s, 3.2 * s, isDizzy ? "#e04f4f" : "#ffffff", seed + 24, f, 0.5);
   } else {
-    sketchCircle(ctx, headCx, headCy, headR, "#fde7d0", seed + 8, f, 1);
+    sketchCircle(ctx, headCx, headCy, headR, def.skin ?? "#fde7d0", seed + 8, f, 1);
     if (def.kind === "cat") {
       // pointy ears
       sketchLine(ctx, headCx - headR * 0.8, headCy - headR * 0.7, headCx - headR * 0.9, headCy - headR * 1.7, seed + 11, f, 0.8, def.hair, 3);
