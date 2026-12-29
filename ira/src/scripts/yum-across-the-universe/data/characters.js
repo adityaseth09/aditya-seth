@@ -46,6 +46,7 @@ export const CHARACTERS = [
     hairStyle: 'big-braid',
     skin: '#f4ceb0',
     hair: '#a8844c',
+    glassesColor: '#3a86e8',
     shirt: '#eb8b3e',
     apron: '#fff8ec',
     accent: '#ffd86b',

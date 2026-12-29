@@ -14,6 +14,7 @@ export interface CharacterDef {
   hair: string;
   clothes: string;
   skin?: string;
+  glassesColor?: string;
 }
 
 export const CHARACTERS: CharacterDef[] = [
@@ -27,7 +28,7 @@ export const CHARACTERS: CharacterDef[] = [
 /** Ira's friends — revealed when you click Expand inside the Crew modal (and starring in Yum Across the Universe!). */
 export const IRA_FRIENDS: CharacterDef[] = [
   { id: "myrah", name: "Myrah", kind: "myrah", hair: "#2b1f1a", clothes: "#9a6fd0" },
-  { id: "martina", name: "Martina", kind: "martina", hair: "#a8844c", clothes: "#eb8b3e" },
+  { id: "martina", name: "Martina", kind: "martina", hair: "#a8844c", clothes: "#eb8b3e", glassesColor: "#3a86e8" },
   { id: "kritu", name: "Kritu", kind: "kritu", hair: "#261b18", clothes: "#28b8b0", skin: "#cf9768" },
 ];
 
@@ -370,6 +371,17 @@ export function drawCharacter(
     ctx.strokeStyle = INK;
     ctx.lineWidth = 2;
     ctx.stroke();
+    // Cute blue glasses (Martina!)
+    if (def.glassesColor) {
+      ctx.save();
+      ctx.strokeStyle = def.glassesColor;
+      ctx.lineWidth = 2.2;
+      ctx.fillStyle = "rgba(155, 215, 255, 0.28)";
+      ctx.beginPath(); ctx.arc(headCx - eyeDx, headCy - 1.5 * s, 2.9 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(headCx + eyeDx, headCy - 1.5 * s, 2.9 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(headCx - eyeDx + 2.9 * s, headCy - 1.5 * s); ctx.lineTo(headCx + eyeDx - 2.9 * s, headCy - 1.5 * s); ctx.stroke();
+      ctx.restore();
+    }
   }
 
   // dizzy stars spinning above head when Robo has his sugar allergy

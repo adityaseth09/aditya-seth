@@ -830,6 +830,7 @@ export function openStoriesModal(backdrop, box, state, hooks) {
 export function openPronounceModal(backdrop, box, hooks) {
   let query = '';
   const extraSpace = [
+    { id: 'ex-ira', dish: "Ira's Rainbow Noodle Bowl", flag: '⭐', country: 'Spelled I-R-A, said E-R-A!', emoji: '🍜', pron: 'E-R-A RAIN-boh NOO-dul bohl' },
     { id: 'ex-booger', dish: 'Booger Boba', flag: '👽', country: 'TRAPPIST-1e', emoji: '🧋', pron: 'BOO-ger BOH-bah' },
     { id: 'ex-pelmeni', dish: 'Pelmeni', flag: '🇷🇺', country: 'Russia', emoji: '🥟', pron: 'pel-MEH-nee' },
     { id: 'ex-varenyky', dish: 'Varenyky', flag: '🇺🇦', country: 'Ukraine / Russia', emoji: '🥟', pron: 'vah-reh-NIH-kih' },

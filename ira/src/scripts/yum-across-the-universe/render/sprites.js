@@ -373,6 +373,18 @@ export function drawCharacter(ctx, charId, x, y, scale = 1, facing = 1, t = 0, o
       ctx.arc(0, -41.5, 4, 0.16 * Math.PI, 0.84 * Math.PI);
       ctx.stroke();
     }
+    // Cute blue glasses (Martina!)
+    if (c.glassesColor) {
+      ctx.save();
+      ctx.strokeStyle = c.glassesColor;
+      ctx.lineWidth = 2.4;
+      ctx.fillStyle = 'rgba(155, 215, 255, 0.25)';
+      ctx.beginPath(); ctx.arc(-4.9, -44.5, 4.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(4.9, -44.5, 4.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-0.6, -44.5); ctx.lineTo(0.6, -44.5); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-9.2, -45); ctx.lineTo(-13.2, -46); ctx.moveTo(9.2, -45); ctx.lineTo(13.2, -46); ctx.stroke();
+      ctx.restore();
+    }
   }
 
   // ---- OUTFIT HATS ----
