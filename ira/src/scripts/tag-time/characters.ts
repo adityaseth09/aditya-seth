@@ -371,15 +371,16 @@ export function drawCharacter(
     ctx.strokeStyle = INK;
     ctx.lineWidth = 2;
     ctx.stroke();
-    // Cute blue glasses (Martina!)
+    // Cute sleek blue glasses (Martina!) — neatly spaced around eyes without overlapping
     if (def.glassesColor) {
       ctx.save();
+      const gy = headCy - 1.5 * s;
       ctx.strokeStyle = def.glassesColor;
-      ctx.lineWidth = 2.2;
-      ctx.fillStyle = "rgba(155, 215, 255, 0.28)";
-      ctx.beginPath(); ctx.arc(headCx - eyeDx, headCy - 1.5 * s, 2.9 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.arc(headCx + eyeDx, headCy - 1.5 * s, 2.9 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(headCx - eyeDx + 2.9 * s, headCy - 1.5 * s); ctx.lineTo(headCx + eyeDx - 2.9 * s, headCy - 1.5 * s); ctx.stroke();
+      ctx.lineWidth = Math.max(1.6, 0.9 * s);
+      ctx.fillStyle = "rgba(185, 228, 255, 0.16)";
+      ctx.beginPath(); ctx.ellipse(headCx - 3.3 * s, gy, 2.4 * s, 2.0 * s, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(headCx + 3.3 * s, gy, 2.4 * s, 2.0 * s, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(headCx - 0.9 * s, gy); ctx.lineTo(headCx + 0.9 * s, gy); ctx.stroke();
       ctx.restore();
     }
   }

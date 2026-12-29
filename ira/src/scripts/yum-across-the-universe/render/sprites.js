@@ -373,16 +373,24 @@ export function drawCharacter(ctx, charId, x, y, scale = 1, facing = 1, t = 0, o
       ctx.arc(0, -41.5, 4, 0.16 * Math.PI, 0.84 * Math.PI);
       ctx.stroke();
     }
-    // Cute blue glasses (Martina!)
+    // Cute sleek blue glasses (Martina!) — centered cleanly over eyes with subtle lens shine
     if (c.glassesColor) {
       ctx.save();
       ctx.strokeStyle = c.glassesColor;
-      ctx.lineWidth = 2.4;
-      ctx.fillStyle = 'rgba(155, 215, 255, 0.25)';
-      ctx.beginPath(); ctx.arc(-4.9, -44.5, 4.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.arc(4.9, -44.5, 4.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(-0.6, -44.5); ctx.lineTo(0.6, -44.5); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(-9.2, -45); ctx.lineTo(-13.2, -46); ctx.moveTo(9.2, -45); ctx.lineTo(13.2, -46); ctx.stroke();
+      ctx.lineWidth = 1.9;
+      ctx.fillStyle = 'rgba(185, 228, 255, 0.16)';
+      // Left & right rounded-rectangle lenses
+      ctx.beginPath(); ctx.roundRect(-9.2, -48.1, 7.6, 6.2, 2.2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(1.6, -48.1, 7.6, 6.2, 2.2); ctx.fill(); ctx.stroke();
+      // Tiny nose bridge
+      ctx.beginPath(); ctx.moveTo(-1.6, -45.2); ctx.lineTo(1.6, -45.2); ctx.stroke();
+      // Tiny diagonal sheen inside each lens
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-7.6, -46.8); ctx.lineTo(-5.8, -45);
+      ctx.moveTo(3.2, -46.8); ctx.lineTo(5.0, -45);
+      ctx.stroke();
       ctx.restore();
     }
   }
