@@ -28,8 +28,8 @@ export const CHARACTERS: CharacterDef[] = [
 /** Ira's friends — revealed when you click Expand inside the Crew modal (and starring in Yum Across the Universe!). */
 export const IRA_FRIENDS: CharacterDef[] = [
   { id: "myrah", name: "Myrah", kind: "myrah", hair: "#1f1716", clothes: "#9a6fd0", glassesColor: "#9c2b7a" },
-  { id: "martina", name: "Martina", kind: "martina", hair: "#a8844c", clothes: "#eb8b3e", glassesColor: "#3a86e8" },
   { id: "kritu", name: "Kritu", kind: "kritu", hair: "#261b18", clothes: "#28b8b0", skin: "#cf9768" },
+  { id: "martina", name: "Martina", kind: "martina", hair: "#a8844c", clothes: "#eb8b3e", glassesColor: "#3a86e8" },
 ];
 
 /** Helper to look up a character by ID (maps legacy "whiskers" to "stella"). */

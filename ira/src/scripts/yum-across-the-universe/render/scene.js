@@ -127,16 +127,17 @@ export class WorldScene {
   spawnParticles(xNorm, yNorm, color = '#ffe04d', count = 14, emoji = null) {
     for (let i = 0; i < count; i += 1) {
       const a = Math.random() * Math.PI * 2;
-      const spd = 40 + Math.random() * 110;
+      const spd = 42 + Math.random() * 98;
+      const life = 1.15 + Math.random() * 0.45;
       this.particles.push({
         x: xNorm * this.width,
         y: yNorm * this.height,
         vx: Math.cos(a) * spd,
-        vy: Math.sin(a) * spd - 65,
-        life: 0.7 + Math.random() * 0.5,
-        maxLife: 1.2,
+        vy: Math.sin(a) * spd - 95,
+        life,
+        maxLife: life,
         color,
-        r: 4 + Math.random() * 4,
+        r: 4.5 + Math.random() * 4,
         emoji,
       });
     }
@@ -287,18 +288,20 @@ export class WorldScene {
       this.hitZones.push({ id: `player-${key}`, x: px - 24, y: py - 74 * charScale, w: 48, h: 78 * charScale });
     }
 
-    // Sparkle / heart / crumb particles
+    // Sparkle / heart / crumb particles (stay bright & vivid at 100% until final 30%!)
     for (let i = this.particles.length - 1; i >= 0; i -= 1) {
       const pt = this.particles[i];
       pt.life -= dt;
       if (pt.life <= 0) { this.particles.splice(i, 1); continue; }
       pt.x += pt.vx * dt;
       pt.y += pt.vy * dt;
-      pt.vy += 200 * dt;
-      ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+      pt.vy += 120 * dt;
+      const ratio = pt.life / pt.maxLife;
+      ctx.globalAlpha = ratio > 0.3 ? 1 : Math.max(0, ratio / 0.3);
       if (pt.emoji) {
-        ctx.font = '18px sans-serif';
+        ctx.font = '22px sans-serif';
         ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
         ctx.fillText(pt.emoji, pt.x, pt.y);
       } else {
         ctx.fillStyle = pt.color;
