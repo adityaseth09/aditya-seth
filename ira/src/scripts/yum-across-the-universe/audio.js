@@ -6,7 +6,7 @@ class SoundEngine {
   constructor() {
     this.ctx = null;
     this.muted = false;
-    this.musicStyle = 'silly';
+    this.musicStyle = 'bubbly';
     this.musicTimer = null;
     this.stepIdx = 0;
   }
@@ -67,16 +67,18 @@ class SoundEngine {
     this.stopMusic();
     if (this.muted || this.musicStyle === 'off') return;
     const patterns = {
-      silly: { bpmMs: 260, type: 'triangle', notes: [523, 659, 587, 784, 659, 880, 784, 0, 698, 659, 587, 523, 392, 523, 659, 0] },
-      cozy: { bpmMs: 420, type: 'sine', notes: [392, 440, 523, 659, 587, 523, 440, 0, 349, 440, 523, 587, 523, 440, 392, 0] },
-      world: { bpmMs: 290, type: 'triangle', notes: [440, 523, 587, 659, 784, 659, 587, 523, 494, 587, 659, 784, 659, 0, 523, 0] },
+      bubbly: { bpmMs: 215, type: 'triangle', notes: [523, 659, 784, 1046, 880, 784, 659, 784, 698, 880, 1046, 0, 784, 659, 587, 523] },
+      cozy: { bpmMs: 400, type: 'sine', notes: [392, 440, 523, 659, 587, 523, 440, 0, 349, 440, 523, 587, 523, 440, 392, 0] },
+      sleepy: { bpmMs: 620, type: 'sine', notes: [262, 330, 392, 0, 330, 294, 262, 0, 220, 262, 330, 0, 294, 262, 247, 0] },
+      space: { bpmMs: 265, type: 'triangle', notes: [523, 622, 784, 659, 988, 784, 622, 523, 466, 523, 622, 784, 1046, 0, 784, 0] },
     };
-    const p = patterns[this.musicStyle] || patterns.silly;
+    const p = patterns[this.musicStyle] || patterns.bubbly;
     this.musicTimer = setInterval(() => {
       if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
       const n = p.notes[this.stepIdx % p.notes.length];
-      if (n > 0) this.tone(n, p.bpmMs / 1000 * 0.85, p.type, 0.028);
-      if (this.stepIdx % 4 === 0 && n > 0) this.tone(n / 2, p.bpmMs / 1000 * 1.4, 'sine', 0.022);
+      if (n > 0) this.tone(n, p.bpmMs / 1000 * 0.85, p.type, this.musicStyle === 'sleepy' ? 0.022 : 0.028);
+      if (this.stepIdx % 4 === 0 && n > 0) this.tone(n / 2, p.bpmMs / 1000 * 1.4, 'sine', 0.02);
+      if (this.musicStyle === 'bubbly' && this.stepIdx % 2 === 1 && n > 0) this.tone(n * 1.5, 0.055, 'sine', 0.012);
       this.stepIdx += 1;
     }, p.bpmMs);
   }

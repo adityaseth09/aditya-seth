@@ -479,6 +479,20 @@ export const FOOD_STORIES = [
     story:
       'Australian kids celebrate birthdays with Fairy Bread — soft buttered triangles covered in rainbow sprinkles! Its cheerful name was printed in the 1920s, inspired by a playful Robert Louis Stevenson poem mentioning “fairy bread.”',
   },
+  {
+    id: 'ratatouille',
+    placeId: 'fr',
+    country: 'France',
+    flag: '🇫🇷',
+    continent: 'Europe',
+    geoClue: 'Provence in sunny southern France beside the lavender fields and Mediterranean Sea!',
+    dish: 'Ratatouille',
+    emoji: '🍲',
+    year: '1700s',
+    tag: 'Stir-Together Dish',
+    story:
+      '“Ratatouille” (rah-tah-TOO-ee) comes from an old French word “touiller,” meaning “to toss or stir together!” Chefs in sunny southern France sliced colorful eggplant, zucchini, bell peppers, and tomatoes into a cozy rainbow dish — and our cute little chef rat in a tiny white hat cheers you on while you cook it!',
+  },
 ];
 
 export const PRONUNCIATION_MAP = {
@@ -516,6 +530,7 @@ export const PRONUNCIATION_MAP = {
   'pao-de-queijo': 'pown duh KAY-zhoo',
   doughnuts: 'DOH-nuts',
   'fairy-bread': 'FAIR-ee bred',
+  ratatouille: 'rah-tah-TOO-ee',
 };
 
 export const TOTAL_STORIES = FOOD_STORIES.length;

@@ -31,6 +31,39 @@ function esc(s) {
     .replaceAll('"', '&quot;');
 }
 
+/** Cute original cartoon chef rat wearing a tiny white chef hat (for France's Ratatouille!). */
+function tinyChefRatSvg() {
+  return `<svg class="yatu-chef-rat" viewBox="0 0 80 76" width="52" height="50" role="img" aria-label="Cute tiny chef rat wearing a white chef hat">
+    <g stroke="#2f2d38" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Ears -->
+      <circle cx="24" cy="30" r="10" fill="#9ea6b5"/>
+      <circle cx="24" cy="30" r="5.5" fill="#f7b2c4" stroke="none"/>
+      <circle cx="56" cy="30" r="10" fill="#9ea6b5"/>
+      <circle cx="56" cy="30" r="5.5" fill="#f7b2c4" stroke="none"/>
+      <!-- Little fluffy chef hat -->
+      <rect x="29" y="18" width="22" height="10" rx="3" fill="#fffdf8"/>
+      <circle cx="32" cy="14" r="7" fill="#fffdf8"/>
+      <circle cx="40" cy="11" r="8.5" fill="#fffdf8"/>
+      <circle cx="48" cy="14" r="7" fill="#fffdf8"/>
+      <!-- Head -->
+      <ellipse cx="40" cy="46" rx="19" ry="17" fill="#b4bcc9"/>
+      <!-- Sparkly eyes -->
+      <circle cx="33" cy="43" r="2.8" fill="#2f2d38" stroke="none"/>
+      <circle cx="47" cy="43" r="2.8" fill="#2f2d38" stroke="none"/>
+      <circle cx="32" cy="42" r="1" fill="#fff" stroke="none"/>
+      <circle cx="46" cy="42" r="1" fill="#fff" stroke="none"/>
+      <!-- Pink nose & smile -->
+      <ellipse cx="40" cy="50" rx="4" ry="2.8" fill="#f284a4"/>
+      <path d="M35 55 Q40 59 45 55" fill="none" stroke-width="2"/>
+      <!-- Cute whiskers -->
+      <path d="M24 48 L12 45 M24 52 L13 54 M56 48 L68 45 M56 52 L67 54" stroke-width="1.8"/>
+      <!-- Tiny paws & spoon -->
+      <path d="M62 66 L72 44" stroke="#c78c52" stroke-width="3.2"/>
+      <ellipse cx="73" cy="42" rx="4.5" ry="6" fill="#e6b078" stroke="#2f2d38" stroke-width="1.8"/>
+    </g>
+  </svg>`;
+}
+
 function dietButtonsHtml(dietMode) {
   return `
     <div class="yatu-diet-bar" role="group" aria-label="Dietary swap buttons">
@@ -153,10 +186,10 @@ export function openMenuModal(backdrop, box, state, hooks) {
           return `
             <div class="yatu-dish-card ${locked ? 'locked' : ''}" style="border-color:${dish.color}">
               <div class="yatu-dish-top">
-                <span class="yatu-dish-emoji">${dish.emoji}</span>
+                <span class="yatu-dish-emoji">${dish.hasTinyChefMouse ? tinyChefRatSvg() : dish.emoji}</span>
                 <span class="yatu-badge">${resolved.badge}${resolved.swapped ? ' Swap!' : ''}</span>
               </div>
-              <h4>${esc(resolved.name)}</h4>
+              <h4>${esc(resolved.name)}${dish.hasTinyChefMouse ? ' 🐭' : ''}</h4>
               <p>${esc(resolved.desc)}</p>
               ${dish.hasSugar ? '<span class="yatu-sugar-tag">🍬 Sugar (Robo sneezes!)</span>' : ''}
               <div class="yatu-dish-actions">
@@ -678,8 +711,8 @@ export function openSettingsModal(backdrop, box, state, hooks) {
       <button type="button" class="yatu-close-btn" id="yatu-x">✕</button>
     </div>
     <div class="yatu-pantry-row">
-      <strong>Music Vibe:</strong>
-      ${['silly', 'cozy', 'world', 'off'].map((m) => `<button type="button" class="yatu-chip ${state.musicStyle === m ? 'active' : ''}" data-music="${m}">${m === 'silly' ? '🤪 Silly' : m === 'cozy' ? '🌸 Cozy' : m === 'world' ? '🌍 World' : '🔇 Off'}</button>`).join('')}
+      <strong>Music Tracks (4!):</strong>
+      ${['bubbly', 'cozy', 'sleepy', 'space', 'off'].map((m) => `<button type="button" class="yatu-chip ${state.musicStyle === m ? 'active' : ''}" data-music="${m}">${m === 'bubbly' ? '🫧 Bubbly' : m === 'cozy' ? '🌸 Cozy' : m === 'sleepy' ? '😴 Sleepy' : m === 'space' ? '🚀 Silly Space' : '🔇 Off'}</button>`).join('')}
     </div>
     <div class="yatu-pantry-row">
       <strong>Dietary Swaps:</strong>
@@ -751,7 +784,7 @@ export function openStoriesModal(backdrop, box, state, hooks) {
         ${list.map((s) => `
           <article class="yatu-story-card">
             <div class="yatu-story-head">
-              <span class="yatu-story-emoji">${s.emoji}</span>
+              <span class="yatu-story-emoji">${s.id === 'ratatouille' ? tinyChefRatSvg() : s.emoji}</span>
               <div class="yatu-story-meta">
                 <h4>${esc(s.dish)} <small>${s.flag} ${esc(s.country)}</small></h4>
                 <span class="yatu-badge">${esc(s.tag)} · ${esc(s.year)}</span>

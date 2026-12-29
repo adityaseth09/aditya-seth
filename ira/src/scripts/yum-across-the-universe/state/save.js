@@ -34,6 +34,7 @@ export function createInitialState() {
       'in-curry',
       'it-pizza',
       'mx-tacos',
+      'fr-ratatouille',
       'ru-blini',
       'moon-mac',
       'alien-eyeball-goulash',
@@ -68,7 +69,7 @@ export function createInitialState() {
     birthdayHistory: [], // { placeId, who, dessert, message, ts }
     roboSneezes: 0,
     muted: false,
-    musicStyle: 'silly', // 'silly' | 'cozy' | 'world' | 'off'
+    musicStyle: 'bubbly', // 'bubbly' | 'cozy' | 'sleepy' | 'space' | 'off'
     savedAt: Date.now(),
   };
 }
@@ -121,7 +122,7 @@ export function sanitizeState(raw) {
   s.birthdayHistory = Array.isArray(raw.birthdayHistory) ? raw.birthdayHistory.slice(0, 40) : [];
   s.roboSneezes = Number.isFinite(raw.roboSneezes) ? Math.max(0, Math.floor(raw.roboSneezes)) : 0;
   s.muted = Boolean(raw.muted);
-  s.musicStyle = ['silly', 'cozy', 'world', 'off'].includes(raw.musicStyle) ? raw.musicStyle : 'silly';
+  s.musicStyle = ['bubbly', 'cozy', 'sleepy', 'space', 'off'].includes(raw.musicStyle) ? raw.musicStyle : 'bubbly';
   return s;
 }
 

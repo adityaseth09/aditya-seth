@@ -313,6 +313,10 @@
 
 /* Cooking mini-game */
 #yatu-app .yatu-step-bar { display: flex; justify-content: center; gap: 10px; margin: 6px 0; }
+#yatu-app .yatu-music-strip {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px;
+  margin: 4px 0 6px; padding: 4px 8px; background: #f4eeff; border: 2px dashed var(--purple); border-radius: 999px;
+}
 #yatu-app .yatu-step-dot {
   width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
   border-radius: 50%; border: 2.5px solid var(--ink); background: #efe9dc; font-size: 1.1rem;
@@ -399,6 +403,7 @@
   background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; padding: 9px 11px;
 }
 #yatu-app .yatu-pron-emoji { font-size: 1.7rem; line-height: 1; }
+#yatu-app .yatu-chef-rat { display: inline-block; vertical-align: middle; filter: drop-shadow(0 2px 0 rgba(47,45,56,0.22)); }
 #yatu-app .yatu-pron-body { display: flex; flex-direction: column; gap: 1px; }
 #yatu-app .yatu-pron-phonetic { font-size: 0.86rem; font-weight: 900; color: var(--purple); }
 #yatu-app .yatu-pron-btns { display: flex; gap: 5px; margin-top: 2px; }

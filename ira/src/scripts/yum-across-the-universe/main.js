@@ -80,6 +80,11 @@ function init() {
     document.querySelectorAll('[data-hud-diet]').forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.hudDiet === state.dietMode);
     });
+    const musicBtn = document.getElementById('yatu-btn-music');
+    if (musicBtn) {
+      const mLabels = { bubbly: '🎵 Bubbly', cozy: '🎵 Cozy', sleepy: '🎵 Sleepy', space: '🎵 Space', off: '🎵 Off' };
+      musicBtn.textContent = mLabels[state.musicStyle] || '🎵 Bubbly';
+    }
     const muteBtn = document.getElementById('yatu-btn-mute');
     if (muteBtn) muteBtn.textContent = state.muted ? '🔇' : '🔊';
     const p2Pad = document.querySelector('.yatu-touch-p2');
@@ -359,6 +364,20 @@ function init() {
   document.getElementById('yatu-btn-passport').onclick = () => { sound.unlock(); sound.click(); modalOpen = true; openPassportModal(backdrop, modalBox, state, closeModal); };
   document.getElementById('yatu-btn-postcard').onclick = () => { sound.click(); exportPostcard(state); toast('📸 Saved your Yum Postcard PNG!', 'purple'); };
   document.getElementById('yatu-btn-settings').onclick = () => { sound.click(); modalOpen = true; openSettingsModal(backdrop, modalBox, state, modalHooks); };
+  document.getElementById('yatu-btn-music').onclick = () => {
+    sound.unlock();
+    const order = ['bubbly', 'cozy', 'sleepy', 'space'];
+    const idx = order.indexOf(state.musicStyle);
+    const next = order[(idx + 1) % order.length];
+    state.musicStyle = next;
+    state.muted = false;
+    sound.setMuted(false);
+    sound.setMusicStyle(next);
+    saveState(state);
+    syncHud();
+    const names = { bubbly: '🫧 Bubbly Kitchen', cozy: '🌸 Cozy Café', sleepy: '😴 Sleepy Lullaby', space: '🚀 Silly Space Boop' };
+    toast(`Now playing: ${names[next]}`, 'pink');
+  };
   document.getElementById('yatu-btn-mute').onclick = () => {
     state.muted = !state.muted;
     sound.setMuted(state.muted);

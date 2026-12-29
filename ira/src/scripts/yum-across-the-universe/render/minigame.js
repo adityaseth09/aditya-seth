@@ -145,6 +145,16 @@ export function openCookingMiniGame(backdrop, container, dish, resolved, place, 
         <button type="button" class="yatu-close-btn" id="yatu-cook-cancel" aria-label="Cancel cooking">✕</button>
       </div>
       <div class="yatu-step-bar">${dots}</div>
+      <div class="yatu-music-strip" role="group" aria-label="Cooking music tracks">
+        <span>🎵</span>
+        ${[
+          ['bubbly', '🫧 Bubbly'],
+          ['cozy', '🌸 Cozy'],
+          ['sleepy', '😴 Sleepy'],
+          ['space', '🚀 Silly Space'],
+          ['off', '🔇 Off'],
+        ].map(([id, label]) => `<button type="button" class="yatu-chip ${sound.musicStyle === id && !sound.muted ? 'active' : id === 'off' && sound.muted ? 'active' : ''}" data-cook-music="${id}">${label}</button>`).join('')}
+      </div>
       <p class="yatu-hint">${meta.hint}</p>
       ${bodyHtml}
       <div class="yatu-modal-foot">
@@ -159,6 +169,17 @@ export function openCookingMiniGame(backdrop, container, dish, resolved, place, 
       onCancel();
     };
     container.querySelector('#yatu-skip-step').onclick = () => advance();
+    container.querySelectorAll('[data-cook-music]').forEach((btn) => {
+      btn.onclick = () => {
+        const track = btn.dataset.cookMusic;
+        sound.unlock();
+        sound.setMuted(track === 'off');
+        sound.setMusicStyle(track);
+        container.querySelectorAll('[data-cook-music]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.cookMusic === track);
+        });
+      };
+    });
 
     if (s === 'plate') {
       container.querySelectorAll('.yatu-top-btn').forEach((btn) => {
