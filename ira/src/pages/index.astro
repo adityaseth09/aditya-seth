@@ -163,6 +163,12 @@ const crew = [
   { id: "ira", name: "Ira", note: "now playing! ⭐" },
 ];
 
+const iraFriends = [
+  { id: "myrah", name: "Myrah", note: "two pigtails! · M-Y-R-A-H" },
+  { id: "martina", name: "Martina", note: "one big braid!" },
+  { id: "kritu", name: "Kritu", note: "one pigtail! · K-R-I-T-U" },
+];
+
 const sketches = [
   { src: "/ira-sketch-food-run.jpg", alt: "Ira's hand-drawn design for Food Run", width: 1024, height: 768, caption: "Food Run — the energy bar and the sugar box!" },
   { src: "/ira-sketch-obstacle-course.jpg", alt: "Ira's hand-drawn sketch of the obstacle course with lava, keys, coins, a lever and doors", width: 1024, height: 768, caption: "Tag Time — lava, keys, doors!" },
@@ -379,6 +385,37 @@ const sketches = [
           </li>
         ))}
       </ul>
+
+      <div class="mt-4 text-center">
+        <button
+          id="crewExpandBtn"
+          type="button"
+          class="crayon-btn text-base px-5 py-2"
+          style="background: var(--crayon-purple);"
+          aria-expanded="false"
+          aria-controls="crewFriendsSection"
+        >
+          Expand! See Ira's friends ✨
+        </button>
+      </div>
+
+      <section id="crewFriendsSection" class="mt-4 pt-3 border-t-2 border-dashed border-[color:var(--ink)]/25" hidden>
+        <h3 class="text-xl sm:text-2xl font-bold text-[color:var(--crayon-pink)] text-center">
+          Here are some of Ira's friends! 💖
+        </h3>
+        <p class="text-xs sm:text-sm font-bold opacity-75 text-center mb-3">
+          starring in Yum Across the Universe!
+        </p>
+        <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+          {iraFriends.map((c, i) => (
+            <li class={`${i % 2 ? "sketchy" : "sketchy-alt"} bg-white/90 p-2 text-center`}>
+              <canvas class="crew-canvas mx-auto block" data-char={c.id} width="110" height="128" aria-hidden="true"></canvas>
+              <p class="text-lg font-bold">{c.name}</p>
+              <p class="text-xs opacity-75">{c.note}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   </div>
 
@@ -629,6 +666,17 @@ const sketches = [
   document.querySelectorAll<HTMLElement>('[data-open-modal="modal-crew"]').forEach((btn) => {
     btn.addEventListener("click", () => requestAnimationFrame(drawCrewOnce));
   });
+  const expandBtn = document.getElementById("crewExpandBtn");
+  const friendsSection = document.getElementById("crewFriendsSection");
+  if (expandBtn && friendsSection) {
+    expandBtn.addEventListener("click", () => {
+      const opening = friendsSection.hidden;
+      friendsSection.hidden = !opening;
+      expandBtn.setAttribute("aria-expanded", String(opening));
+      expandBtn.textContent = opening ? "Hide Ira's friends ▲" : "Expand! See Ira's friends ✨";
+      if (opening) requestAnimationFrame(drawCrewOnce);
+    });
+  }
   const draw = (now: number) => {
     if (crewModal && !crewModal.hidden) drawCrewOnce(now);
     if (!reduce) requestAnimationFrame(draw);

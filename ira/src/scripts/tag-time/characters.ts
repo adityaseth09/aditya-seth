@@ -5,7 +5,7 @@
  */
 import { sketchCircle, sketchLine, sketchRect, boil, hash, INK } from "./draw";
 
-export type CharKind = "girl" | "boy" | "dog" | "cat" | "robot" | "ira";
+export type CharKind = "girl" | "boy" | "dog" | "cat" | "robot" | "ira" | "myrah" | "martina" | "kritu";
 
 export interface CharacterDef {
   id: string;
@@ -23,10 +23,20 @@ export const CHARACTERS: CharacterDef[] = [
   { id: "ira", name: "Ira", kind: "ira", hair: "#3b2a1e", clothes: "#9a6fd0" },
 ];
 
+/** Ira's friends — revealed when you click Expand inside the Crew modal (and starring in Yum Across the Universe!). */
+export const IRA_FRIENDS: CharacterDef[] = [
+  { id: "myrah", name: "Myrah", kind: "myrah", hair: "#2b1f1a", clothes: "#9a6fd0" },
+  { id: "martina", name: "Martina", kind: "martina", hair: "#5c3924", clothes: "#2fb0a7" },
+  { id: "kritu", name: "Kritu", kind: "kritu", hair: "#261b18", clothes: "#eb8b3e" },
+];
+
 /** Helper to look up a character by ID (maps legacy "whiskers" to "stella"). */
 export function findCharacter(id: string | null | undefined): CharacterDef {
   if (id === "whiskers") return CHARACTERS[2];
-  return (id ? CHARACTERS.find((c) => c.id === id) : undefined) ?? CHARACTERS[0];
+  return (
+    (id ? CHARACTERS.find((c) => c.id === id) ?? IRA_FRIENDS.find((c) => c.id === id) : undefined) ??
+    CHARACTERS[0]
+  );
 }
 
 export type Pose = "idle" | "run" | "jump" | "fall" | "cheer" | "dizzy";
@@ -168,7 +178,13 @@ export function drawCharacter(
   }
 
   // body / clothes
-  if (def.kind === "girl" || def.kind === "ira") {
+  if (
+    def.kind === "girl" ||
+    def.kind === "ira" ||
+    def.kind === "myrah" ||
+    def.kind === "martina" ||
+    def.kind === "kritu"
+  ) {
     // dress: triangle from shoulders widening to hips
     ctx.beginPath();
     ctx.moveTo(cx - 3 * s, bodyTop - 16 * s);
@@ -279,6 +295,41 @@ export function drawCharacter(
       ctx.strokeStyle = def.hair;
       ctx.lineWidth = 5.5;
       ctx.stroke();
+    } else if (def.kind === "myrah") {
+      // Myrah (M-Y-R-A-H): ALWAYS two bouncy pigtails!
+      ctx.beginPath();
+      ctx.arc(headCx, headCy - 1 * s, headR + 1.6 * s, Math.PI * 1.04, Math.PI * 1.96);
+      ctx.strokeStyle = def.hair;
+      ctx.lineWidth = 5.2;
+      ctx.stroke();
+      const bounce = Math.sin(t * 4) * 1.2 * s;
+      for (const side of [-1, 1]) {
+        sketchCircle(ctx, headCx + side * (headR + 1.2 * s), headCy - 2 * s, 2.2 * s, "#ff8ec7", seed + 40 + side, f, 0.4);
+        sketchLine(ctx, headCx + side * (headR + 2 * s), headCy - 1 * s, headCx + side * (headR + 5.8 * s), headCy + 8.5 * s + bounce, seed + 42 + side, f, 0.9, def.hair, 5.2);
+        sketchCircle(ctx, headCx + side * (headR + 6.2 * s), headCy + 9 * s + bounce, 3.2 * s, def.hair, seed + 44 + side, f, 0.5, INK);
+      }
+    } else if (def.kind === "martina") {
+      // Martina: ONE big thick braid draped off the side with a ribbon!
+      ctx.beginPath();
+      ctx.arc(headCx, headCy - 1 * s, headR + 1.6 * s, Math.PI * 1.04, Math.PI * 1.96);
+      ctx.strokeStyle = def.hair;
+      ctx.lineWidth = 5.2;
+      ctx.stroke();
+      for (let i = 0; i < 4; i++) {
+        sketchCircle(ctx, headCx - headR - (1.2 + i * 0.6) * s, headCy + (1 + i * 4.2) * s, (3.2 - i * 0.2) * s, def.hair, seed + 50 + i, f, 0.4, INK);
+      }
+      sketchCircle(ctx, headCx - headR - 3.2 * s, headCy + 17.5 * s, 2.2 * s, "#ffd86b", seed + 55, f, 0.3, INK);
+    } else if (def.kind === "kritu") {
+      // Kritu (K-R-I-T-U): ONE cute bouncy pigtail!
+      ctx.beginPath();
+      ctx.arc(headCx, headCy - 1 * s, headR + 1.6 * s, Math.PI * 1.04, Math.PI * 1.96);
+      ctx.strokeStyle = def.hair;
+      ctx.lineWidth = 5.2;
+      ctx.stroke();
+      const sway = Math.sin(t * 3.8) * 1.2 * s;
+      sketchCircle(ctx, headCx - headR - 1 * s, headCy - 2.2 * s, 2.2 * s, "#7ce0c3", seed + 57, f, 0.4);
+      sketchLine(ctx, headCx - headR - 2 * s, headCy - 1 * s, headCx - headR - 6.4 * s, headCy + 9 * s + sway, seed + 58, f, 0.9, def.hair, 5.5);
+      sketchCircle(ctx, headCx - headR - 6.8 * s, headCy + 9.5 * s + sway, 3.4 * s, def.hair, seed + 59, f, 0.5, INK);
     } else if (def.kind === "boy") {
       // Ziggy: curly top hair
       ctx.beginPath();
