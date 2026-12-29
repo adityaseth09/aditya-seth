@@ -1,0 +1,127 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import GameNav from "../../components/GameNav.astro";
+import "../../styles/yum-across-the-universe.css";
+import { SITE_URL, buildGamePageJsonLd, getGameById } from "../../data/games";
+
+const game = getGameById("yum-across-the-universe");
+const jsonLd = buildGamePageJsonLd(game, Astro.site ?? SITE_URL);
+---
+
+<BaseLayout
+  title={game.seoTitle}
+  description={game.seoDescription}
+  image={game.ogImage}
+  imageAlt={game.ogImageAlt}
+  jsonLd={jsonLd}
+>
+  <main id="yatu-app" class="mx-auto max-w-6xl px-2 sm:px-4 pt-3 pb-12">
+    <GameNav current="yum-across-the-universe" title="Yum Across the Universe!" />
+
+    <div class="game-frame">
+      <canvas id="yatu-canvas" aria-label="Yum Across the Universe food truck canvas"></canvas>
+
+      <div class="yatu-top-stack">
+        <div class="yatu-hud-top">
+          <div class="yatu-hud-cluster">
+            <span id="yatu-place-pill" class="yatu-pill yatu-pill-place">🇯🇵 Japan</span>
+            <span id="yatu-coins" class="yatu-pill yatu-pill-gold">🪙 90</span>
+            <button type="button" class="yatu-hud-btn" data-hud-diet="no-meat" title="No Meat: swap meat dishes to veggie!">🌱 No Meat</button>
+            <button type="button" class="yatu-hud-btn" data-hud-diet="no-veg" title="No Veg: swap veggie dishes to meat!">🍖 No Veg</button>
+          </div>
+          <div class="yatu-hud-cluster">
+            <button id="yatu-btn-cook" class="yatu-hud-btn yatu-btn-green">🍳 Cook Menu</button>
+            <button id="yatu-btn-atlas" class="yatu-hud-btn yatu-btn-blue">🌍 Travel</button>
+            <button id="yatu-btn-custom" class="yatu-hud-btn yatu-btn-pink">✨ Custom</button>
+            <button id="yatu-btn-taste" class="yatu-hud-btn yatu-btn-purple">🎭 Taste Test</button>
+            <button id="yatu-btn-bday" class="yatu-hud-btn yatu-btn-orange">🎂 Birthday!</button>
+            <button id="yatu-btn-shop" class="yatu-hud-btn yatu-btn-teal">🛍️ Shop</button>
+            <button id="yatu-btn-passport" class="yatu-hud-btn" title="Passport Sticker Book">📘 <span id="yatu-passport-count">3</span></button>
+            <button id="yatu-btn-postcard" class="yatu-hud-btn" title="Save Dish Postcard PNG">📸</button>
+            <button id="yatu-btn-settings" class="yatu-hud-btn" title="Settings & Save Code">⚙️</button>
+            <button id="yatu-btn-mute" class="yatu-hud-btn" title="Toggle Sound">🔊</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="yatu-toasts" class="yatu-toasts" aria-live="polite"></div>
+
+      <div id="yatu-start-overlay" class="yatu-start-overlay">
+        <div class="yatu-start-card">
+          <p class="yatu-eyebrow">🚀 EARTH &amp; SPACE FOOD TRUCK ADVENTURE · DESIGNED BY IRA (AGE 8)</p>
+          <h2 class="yatu-start-title">Pick your kitchen crew!</h2>
+          <div id="yatu-char-picker" class="yatu-char-picker"></div>
+          <div class="yatu-start-buttons">
+            <button id="yatu-start-1p" class="yatu-btn yatu-btn-green yatu-btn-lg">1 Player</button>
+            <button id="yatu-start-2p" class="yatu-btn yatu-btn-blue yatu-btn-lg">2 Players!</button>
+            <button id="yatu-start-atlas" class="yatu-btn yatu-btn-purple yatu-btn-lg">🌍 Pick a Country / Planet</button>
+          </div>
+          <p class="yatu-start-hint">
+            All 197 Earth countries · NASA on the Moon · TRAPPIST-1e Eyeball Goulash · No Meat &amp; No Veg swaps · Free Birthday Cakes &amp; Cards!
+          </p>
+        </div>
+      </div>
+
+      <div id="yatu-modal-backdrop" class="yatu-modal-backdrop" hidden>
+        <div id="yatu-modal-content" class="yatu-modal-card" role="dialog" aria-modal="true"></div>
+      </div>
+
+      <div class="yatu-touch-controls">
+        <div class="yatu-touch-pad" data-touch-player="p1">
+          <button class="yatu-dpad-btn" data-dir="left">◀</button>
+          <button class="yatu-dpad-btn" data-dir="right">▶</button>
+          <button class="yatu-touch-action">🍳</button>
+        </div>
+        <div class="yatu-touch-pad yatu-touch-p2" data-touch-player="p2" hidden>
+          <button class="yatu-dpad-btn" data-dir="left">◀</button>
+          <button class="yatu-dpad-btn" data-dir="right">▶</button>
+          <button class="yatu-touch-action">🍳</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="yatu-rules" aria-label="How to play">
+      <div class="yatu-rule-card">
+        <div class="yatu-rule-icon">🌍</div>
+        <p><strong>Travel everywhere!</strong> Visit all 197 Earth countries + the Moon (NASA), Mars, Europa, Saturn, Betelgeuse &amp; TRAPPIST-1e!</p>
+      </div>
+      <div class="yatu-rule-card">
+        <div class="yatu-rule-icon">🌱</div>
+        <p><strong>No Meat &amp; No Veg swaps!</strong> Tap either button to turn dishes into veggie or meat versions (like Veggie Ramen in Japan!).</p>
+      </div>
+      <div class="yatu-rule-card">
+        <div class="yatu-rule-icon">👁️</div>
+        <p><strong>TRAPPIST-1e Alien Menu!</strong> Cook Eyeball Goulash, Booger Boba &amp; Slime Soup — or show aliens Earth food in the 2-good / 1-silly Taste Test!</p>
+      </div>
+      <div class="yatu-rule-card">
+        <div class="yatu-rule-icon">🎂</div>
+        <p><strong>Birthday Specials!</strong> Give people a free cake (or aliens a free alien dessert!) plus a custom <em>Happy Birthday!</em> card!</p>
+      </div>
+      <div class="yatu-rule-card">
+        <div class="yatu-rule-icon">👗</div>
+        <p><strong>Shop &amp; Upgrades!</strong> Spend coins on new recipes, extra custom recipe slots, truck decorations, chef outfits &amp; new clothes!</p>
+      </div>
+      <div class="yatu-controls-strip">
+        <span><strong>P1:</strong> A / D walk</span>
+        <span><strong>P2:</strong> ← / → walk</span>
+        <span><strong>Tap Rocket Truck:</strong> Cook Menu</span>
+        <span><strong>Crew:</strong> Ira, Myrah (M-Y-R-A-H), Martina, Kritu (K-R-I-T-U), Mia, Ziggy, Stella &amp; Robo</span>
+      </div>
+    </section>
+
+    <section class="sketchy bg-white/75 p-4 mt-6 text-base sm:text-lg leading-relaxed" aria-labelledby="aboutGame">
+      <h2 id="aboutGame" class="text-2xl font-bold text-[color:var(--crayon-purple)] mb-1">About Yum Across the Universe!</h2>
+      <p>
+        Yum Across the Universe! is a free, ad-free cosmic food truck &amp; cooking adventure designed by Ira (age 8) for 1 or 2 players. Star alongside Ira, Myrah (M-Y-R-A-H, two pigtails), Martina (one big braid), Kritu (K-R-I-T-U, one pigtail), Mia, Ziggy, Stella, and Robo (still allergic to sugar!). Chop, stir, sizzle, and plate traditional meat and vegetarian dishes across all 197 Earth countries using instant No Meat and No Veg swap buttons, fly to hungry NASA astronauts on the Moon, serve Eyeball Goulash and Booger Boba on TRAPPIST-1e, host Earth food Taste Tests with 2 cheering crowds and 1 silly spit-out crowd, celebrate birthdays with free cakes and custom Happy Birthday cards, invent custom recipes, and buy new chef outfits, clothes, and rocket truck decor!
+      </p>
+    </section>
+
+    <footer class="mt-8 text-center text-base opacity-80">
+      hand-designed by Ira (pronounced Era) · typed by Dad · <a href="/" class="underline decoration-[color:var(--crayon-blue)] decoration-wavy">ira.seth.ltd</a>
+    </footer>
+  </main>
+</BaseLayout>
+
+<script>
+  import "../../scripts/yum-across-the-universe/main.js";
+</script>
