@@ -123,7 +123,7 @@ const jumpsFor: Record<string, { heading: string; links: JumpLink[] }> = {
 };
 
 const shortTitle: Record<string, string> = {
-  "yum-across-the-universe": "Yum Universe!",
+  "yum-across-the-universe": "Yum Across the Universe!",
   "planet-odyssey-explorers": "Planet Odyssey!",
   "cozy-crops": "Cozy Crops!",
   "clam-collector": "Clam Collector!",
@@ -253,7 +253,9 @@ const sketches = [
             <!-- Crisp 1-Line Title + Compact Count Summary -->
             <div class="flex-none pt-1 sm:pt-1.5 text-center min-w-0">
               <h2
-                class="truncate font-bold leading-tight text-[clamp(0.95rem,3.3vw,1.45rem)]"
+                class={g.id === "yum-across-the-universe"
+                  ? "font-bold leading-tight text-[clamp(0.72rem,2.1vw,1.06rem)]"
+                  : "truncate font-bold leading-tight text-[clamp(0.95rem,3.3vw,1.45rem)]"}
                 style={`color: ${g.color};`}
                 title={g.title}
               >
